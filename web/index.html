@@ -31,6 +31,23 @@ button{font:inherit;color:inherit}
 .links{display:flex;gap:4px 18px;flex-wrap:wrap}
 .links a{color:var(--soft);text-decoration:none;font-size:14px;padding:2px 0}
 .links a:hover{color:var(--ink)}
+.links a{position:relative}
+.links a[href^="#"]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 6px var(--acc),0 0 14px color-mix(in srgb,var(--acc) 60%,transparent);transform:scaleX(0);opacity:0}
+.links a.on{color:var(--acc);text-shadow:0 0 6px color-mix(in srgb,var(--acc) 75%,transparent),0 0 16px color-mix(in srgb,var(--acc) 45%,transparent)}
+.links a.on::after{transform:scaleX(1);opacity:1}
+h2.arrive{color:var(--acc);text-shadow:0 0 10px color-mix(in srgb,var(--acc) 70%,transparent),0 0 26px color-mix(in srgb,var(--acc) 40%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+.links a{transition:color .35s ease,text-shadow .35s ease}
+.links a[href^="#"]::after{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.links a:hover{text-shadow:0 0 8px color-mix(in srgb,var(--acc) 50%,transparent)}
+.links a.on{animation:navglow 2.6s ease-in-out infinite alternate}
+.links a.pop{animation:navpop .7s ease-out}
+h2{transition:color .6s ease,text-shadow .6s ease}
+h2.arrive{animation:h2glow 1.6s ease-out}
+@keyframes navglow{from{text-shadow:0 0 4px color-mix(in srgb,var(--acc) 55%,transparent),0 0 10px color-mix(in srgb,var(--acc) 30%,transparent)}to{text-shadow:0 0 8px color-mix(in srgb,var(--acc) 85%,transparent),0 0 20px color-mix(in srgb,var(--acc) 55%,transparent)}}
+@keyframes navpop{0%{text-shadow:0 0 0 transparent;transform:scale(1)}35%{text-shadow:0 0 12px var(--acc),0 0 28px var(--acc);transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes h2glow{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 14px var(--acc),0 0 34px color-mix(in srgb,var(--acc) 60%,transparent)}100%{text-shadow:0 0 10px color-mix(in srgb,var(--acc) 70%,transparent),0 0 26px color-mix(in srgb,var(--acc) 40%,transparent)}}
+}
 .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .fact{font-size:15px}
 .fact strong{display:block;font-size:13px;font-weight:500}
@@ -450,4 +467,16 @@ const [,b]=build(520,460,true);nm.setAttribute('viewBox','0 0 520 460');nm.inner
 const ro=new ResizeObserver(scene);ro.observe(ns);
 show('A');
 }
+</script>
+
+<script>
+(()=>{const links=[...document.querySelectorAll('.links a[href^="#"]')];const map=new Map();links.forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));if(sec)map.set(sec,a)});
+let cur=null,arr=null,lock=0;
+function setOn(a){if(a===cur)return;if(cur)cur.classList.remove('on');cur=a;if(a){a.classList.add('on');a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');}}
+function glowH2(sec){const h=sec&&sec.querySelector('h2');if(!h)return;if(arr&&arr!==h)arr.classList.remove('arrive');arr=h;h.classList.remove('arrive');void h.offsetWidth;h.classList.add('arrive');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove('arrive'),2200);}
+function spy(){if(Date.now()<lock)return;const y=innerHeight*0.35;let best=null;for(const sec of map.keys()){const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y){best=sec;break}}
+if(!best&&scrollY<10)best=null;setOn(best?map.get(best):null);}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;spy()})}},{passive:true});addEventListener('resize',spy);
+links.forEach(a=>a.addEventListener('click',()=>{const sec=document.querySelector(a.getAttribute('href'));lock=Date.now()+1200;setOn(a);setTimeout(()=>glowH2(sec),350)}));
+spy();})();
 </script>
