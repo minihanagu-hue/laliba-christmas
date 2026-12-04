@@ -7,3 +7,8 @@
 - `polaroid/插圖切圖/`：拍立得用的插圖原檔
 
 以 GitHub Pages 發布，單純靜態網頁，不需建置。
+
+## 網址
+
+- 活動網頁：https://minihanagu-hue.github.io/laliba-christmas/
+- 聖誕拍立得：https://minihanagu-hue.github.io/laliba-christmas/polaroid/
