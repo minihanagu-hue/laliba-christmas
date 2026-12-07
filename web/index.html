@@ -71,11 +71,62 @@ h2.arrive{animation:h2glow 1.6s ease-out}
 .promo video{display:block;width:100%;aspect-ratio:9/16;border-radius:var(--r);border:var(--bw) solid var(--line);background:#000;object-fit:cover}
 .promo p{color:var(--soft);margin:0}
 @media (max-width:760px){.promo{grid-template-columns:1fr}.promo video{max-width:420px;margin:0 auto}}
-.music{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 28px;align-items:center;margin-top:20px}
-.music .vid{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:var(--bw) solid var(--line);background:#000}
-.music iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.music p{color:var(--soft);font-size:15px;margin:0}
-@media (max-width:760px){.music{grid-template-columns:1fr}}
+.music{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:20px;align-items:stretch;margin-top:24px}
+.vy-screen,.vy-deck{border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.vy-screen{padding:12px;display:flex;flex-direction:column}
+.vy-video{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:calc(var(--r) - 6px);background:#05090c}
+.vy-video video{display:block;width:100%;height:100%;object-fit:contain;background:#05090c}
+.vy-err{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;background:rgba(5,9,12,.86);color:var(--soft)}
+.vy-err.show{display:grid}
+.vy-transport{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 4px 2px}
+.vy-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent);cursor:pointer;padding:0}
+.vy-btn:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.vy-btn:focus-visible,.music input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.vy-btn svg{width:18px;height:18px;fill:currentColor}
+.vy-btn.play{width:50px;height:50px;background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.vy-time{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+.vy-mono{font:12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--mute);white-space:nowrap}
+.music input[type=range]{width:100%;height:22px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.music input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p,0%),rgba(255,255,255,.18) var(--p,0%))}
+.music input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+.music input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
+.music input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--acc);border:0}
+.music input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--acc)}
+.vy-vol{display:flex;align-items:center;gap:8px;width:120px}
+.vy-vol svg{width:18px;height:18px;flex:none;fill:var(--mute)}
+.vy-screen p{color:var(--soft);font-size:15px;margin:12px 4px 2px}
+.vy-screen p a{color:var(--acc)}
+.vy-deck{padding:20px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.vy-deck::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;top:50px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,color-mix(in srgb,var(--acc) 14%,transparent),transparent 68%);pointer-events:none}
+.vy-top,.vy-meta,.vy-foot{position:relative;z-index:1;width:min(100%,380px);display:flex;justify-content:space-between;align-items:center}
+.vy-badge{border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);padding:4px 8px;border-radius:4px;color:var(--acc)}
+.vy-table{width:min(100%,360px);aspect-ratio:1;position:relative;margin:12px auto 6px;display:grid;place-items:center}
+.vy-platter{width:86%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#191a18 0 54%,#24231f 55% 57%,#111210 58% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.48)}
+.vy-platter::before{content:"";position:absolute;inset:3px;border-radius:inherit;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.vy-vinyl{width:89%;aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle,transparent 0 21%,rgba(255,255,255,.07) 21.2% 21.7%,transparent 22% 30%,rgba(255,255,255,.05) 30.2% 30.6%,transparent 31% 38%,rgba(255,255,255,.06) 38.2% 38.6%,transparent 39% 47%,rgba(255,255,255,.05) 47.2% 47.6%,transparent 48% 56%,rgba(255,255,255,.06) 56.2% 56.6%,transparent 57% 65%,rgba(255,255,255,.05) 65.2% 65.6%,transparent 66% 74%,rgba(255,255,255,.06) 74.2% 74.6%,transparent 75% 100%),repeating-radial-gradient(circle,#242522 0 1px,#111210 2px 4px,#1b1c1a 5px 6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 24px rgba(0,0,0,.78);animation:vyspin 2.2s linear infinite paused}
+.vy-vinyl::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.vy-label{position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;color:#FFF3DA;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.18),transparent 42%),linear-gradient(rgba(11,15,17,.26),rgba(11,15,17,.48)),url('vinyl-label.jpg') center 48%/cover;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 60%,transparent);font:700 12px/1.35 var(--hd);letter-spacing:.12em;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.vy-label::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#151512;box-shadow:0 0 0 1px rgba(255,240,199,.55)}
+.vy-label span{transform:translateY(-6px)}
+.vy-arm{position:absolute;z-index:3;width:32%;height:5px;right:4%;top:13%;transform:rotate(-32deg);transform-origin:92% 50%;border-radius:8px;background:linear-gradient(#d6d0c0,#766e5c 55%,#33312b);box-shadow:0 2px 4px rgba(0,0,0,.55);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.vy-arm::before{content:"";position:absolute;right:-10px;top:-8px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0c57f,#6a5940 55%,#28251e)}
+.vy-arm::after{content:"";position:absolute;left:-7px;top:-2px;width:11px;height:9px;background:#b4a786;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+.vy-meta{align-items:end;border-top:var(--bw) solid var(--line);padding-top:14px;margin-top:6px}
+.vy-meta h3{font-size:20px;margin-bottom:4px}
+.vy-meta .sub{color:var(--mute);font-size:13px}
+.vy-rpm{color:var(--acc);text-align:right;line-height:1.7}
+.vy-foot{margin-top:auto;padding-top:16px}
+.vy-level{display:flex;align-items:end;gap:3px;height:16px}
+.vy-level i{display:block;width:3px;height:4px;border-radius:2px;background:var(--acc);opacity:.72}
+.music.on .vy-vinyl{animation-play-state:running}
+.music.on .vy-arm{transform:rotate(-10deg)}
+.music.on .vy-level i{animation:vymeter .72s ease-in-out infinite alternate}
+.music.on .vy-level i:nth-child(2n){animation-delay:.18s}.music.on .vy-level i:nth-child(3n){animation-delay:.36s}.music.on .vy-level i:nth-child(4n){animation-delay:.09s}
+@keyframes vyspin{to{transform:rotate(360deg)}}
+@keyframes vymeter{to{height:15px;opacity:1}}
+@media (prefers-reduced-motion:reduce){.music.on .vy-vinyl,.music.on .vy-level i{animation:none}}
+@media (max-width:860px){.music{grid-template-columns:1fr}.vy-table{width:min(72vw,340px)}}
+@media (max-width:520px){.vy-transport{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.vy-time{grid-column:2/4}.vy-vol{grid-column:1/3;width:auto;padding-left:6px}}
 .maplay{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
 .mapbox{position:relative;aspect-ratio:1813/1858;border-radius:var(--r);overflow:hidden;border:var(--bw) solid var(--line);background:#2b2f2a;box-shadow:var(--sh)}
 .mapbox img{width:100%;height:100%;object-fit:cover;display:block}
@@ -235,10 +286,27 @@ h2.arrive{animation:h2glow 1.6s ease-out}
 <section class="band alt" id="music">
 <div class="wrap">
 <h2>活動音樂</h2>
-<p class="lead">聖誕夜市集現場播放的音樂專輯，先在家聽聽，當天一起唱。</p>
-<div class="music">
-<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLSwNrkN-i_W8" title="啦里吧聖誕活動音樂專輯" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div><p>播放清單會依序播完整張專輯。如果上面播放器無法播放，請直接到 YouTube 收聽。</p><a class="btn3d" href="https://www.youtube.com/playlist?list=PLSwNrkN-i_W8" target="_blank" rel="noopener">在 YouTube 開啟音樂專輯 ↗</a></div>
+<p class="lead">活動主題曲〈聖誕走進部落〉，跟著動態歌詞先在家學起來，當天一起唱。</p>
+<div class="music" id="vyPlayer">
+<div class="vy-screen">
+<div class="vy-video">
+<video id="vyVideo" src="lyrics.mp4" poster="lyrics-poster.jpg" preload="metadata" playsinline aria-label="聖誕走進部落 動態歌詞影片"></video>
+<div class="vy-err" id="vyErr"><p>影片暫時無法載入，請重新整理頁面再試一次。</p></div>
+</div>
+<div class="vy-transport">
+<button class="vy-btn play" id="vyPlay" type="button" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="vyIcon" d="M8 5.5v13l10-6.5z"/></svg></button>
+<div class="vy-time"><span class="vy-mono" id="vyTime">00:00 / 04:02</span><input id="vySeek" type="range" min="0" max="1000" value="0" aria-label="歌曲進度"></div>
+<div class="vy-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg><input id="vyVol" type="range" min="0" max="1" step="0.01" value="1" aria-label="音量" style="--p:100%"></div>
+<button class="vy-btn" id="vyFull" type="button" aria-label="全螢幕觀看"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg></button>
+</div>
+<p>想聽整張聖誕專輯？<a href="https://www.youtube.com/playlist?list=PLSwNrkN-i_W8" target="_blank" rel="noopener">到 YouTube 播放清單收聽 ↗</a></p>
+</div>
+<div class="vy-deck" aria-label="黑膠唱盤">
+<div class="vy-top vy-mono"><span>TURNTABLE · 01</span><span class="vy-badge">SIDE A</span></div>
+<div class="vy-table" aria-hidden="true"><div class="vy-platter"><div class="vy-vinyl"><div class="vy-label"><span>聖誕<br>部落</span></div></div></div><div class="vy-arm"></div></div>
+<div class="vy-meta"><div><h3>聖誕走進部落</h3><div class="sub">點亮啦里吧 · Rarepaq</div></div><div class="vy-rpm vy-mono">33⅓<br>RPM</div></div>
+<div class="vy-foot vy-mono"><span id="vyState">NEEDLE UP</span><span class="vy-level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>STEREO</span></div>
+</div>
 </div>
 </div>
 </section>
@@ -479,4 +547,24 @@ if(!best&&scrollY<10)best=null;setOn(best?map.get(best):null);}
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;spy()})}},{passive:true});addEventListener('resize',spy);
 links.forEach(a=>a.addEventListener('click',()=>{const sec=document.querySelector(a.getAttribute('href'));lock=Date.now()+1200;setOn(a);setTimeout(()=>glowH2(sec),350)}));
 spy();})();
+</script>
+<script>
+(()=>{const v=document.getElementById('vyVideo');if(!v)return;
+const box=document.getElementById('vyPlayer'),btn=document.getElementById('vyPlay'),icon=document.getElementById('vyIcon'),seek=document.getElementById('vySeek'),vol=document.getElementById('vyVol'),time=document.getElementById('vyTime'),state=document.getElementById('vyState'),err=document.getElementById('vyErr');
+let drag=false;const D=()=>Number.isFinite(v.duration)&&v.duration>0?v.duration:242.4;
+const f=t=>{t=Math.max(0,Math.floor(t||0));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const upd=()=>{time.textContent=f(v.currentTime)+' / '+f(D());if(!drag){seek.value=Math.round(v.currentTime/D()*1000);seek.style.setProperty('--p',(v.currentTime/D()*100)+'%')}};
+const set=on=>{box.classList.toggle('on',on);btn.setAttribute('aria-label',on?'暫停':'播放');icon.setAttribute('d',on?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5.5v13l10-6.5z');state.textContent=on?'NEEDLE DOWN':(v.ended?'SIDE A END':'NEEDLE UP')};
+const toggle=()=>{if(v.paused){const p=v.play();if(p)p.catch(()=>{})}else v.pause()};
+btn.addEventListener('click',toggle);v.addEventListener('click',toggle);
+v.addEventListener('play',()=>{set(true);document.querySelectorAll('video').forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
+v.addEventListener('pause',()=>set(false));v.addEventListener('ended',()=>set(false));
+['timeupdate','loadedmetadata','durationchange'].forEach(e=>v.addEventListener(e,upd));
+v.addEventListener('error',()=>err.classList.add('show'));v.addEventListener('loadeddata',()=>err.classList.remove('show'));
+seek.addEventListener('input',()=>{drag=true;const t=seek.value/1000*D();time.textContent=f(t)+' / '+f(D());seek.style.setProperty('--p',seek.value/10+'%')});
+seek.addEventListener('change',()=>{v.currentTime=seek.value/1000*D();drag=false});
+vol.addEventListener('input',()=>{v.volume=+vol.value;v.muted=v.volume===0;vol.style.setProperty('--p',vol.value*100+'%')});
+document.getElementById('vyFull').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(e){}});
+document.querySelectorAll('video').forEach(o=>{if(o!==v)o.addEventListener('play',()=>{if(!v.paused)v.pause()})});
+set(false);upd();})();
 </script>
