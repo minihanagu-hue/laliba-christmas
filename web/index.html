@@ -352,10 +352,12 @@ html{scroll-padding-top:150px}
 .music+p,.vy-screen p{color:var(--soft)}
 /* 聖誕拍立得 */
 #polaroid .wrap{position:relative}
-#polaroid .wrap::after{content:"";position:absolute;right:2%;top:0;width:150px;height:176px;background:#FFFDF6;border:2px solid var(--ink);box-shadow:var(--sh);transform:rotate(6deg);background-image:url('promo-poster.jpg');background-size:126px 126px;background-position:12px 12px;background-repeat:no-repeat}
-@media(max-width:860px){#polaroid .wrap::after{display:none}}
-#polaroid .lead{max-width:min(42em,calc(100% - 190px))}
-@media(max-width:860px){#polaroid .lead{max-width:42em}}
+.pstack{position:absolute;right:1%;top:0;width:300px;height:210px;margin:0}
+.pstack img{position:absolute;display:block;height:auto;filter:drop-shadow(4px 5px 0 rgba(58,34,22,.85))}
+.pstack .pw{left:0;top:16px;width:200px;transform:rotate(-5deg)}
+.pstack .pt{right:0;top:0;width:110px;transform:rotate(6deg)}
+#polaroid .lead{max-width:min(42em,calc(100% - 330px))}
+@media(max-width:860px){#polaroid .lead{max-width:42em}.pstack{position:relative;right:auto;margin:28px auto 0;width:280px;height:196px}.pstack .pw{width:186px}.pstack .pt{width:102px}}
 /* 報名：剪下來的報名券 */
 .join h3{color:var(--red)}
 .signup{border:2px dashed var(--ink);box-shadow:none;background:#FFF7E4;position:relative}
@@ -497,6 +499,7 @@ h2{font-size:30px}
 <p class="lead">把自己的照片做成聖誕拍立得卡片：現場拍照或選一張照片，加上濾鏡、文字和聖誕插圖，做好就能下載保存或列印。歡迎先來玩玩看。</p>
 <a class="btn3d" href="https://minihanagu-hue.github.io/laliba-christmas/polaroid/" target="_blank" rel="noopener">開啟聖誕拍立得 ↗</a>
 <p class="mapnote">照片只在你的手機或電腦上處理，不會上傳。</p>
+<figure class="pstack"><img class="pw" src="polaroid-wide.webp" width="440" height="350" loading="lazy" alt="拍立得卡片範例：小朋友在教會聖誕晚會表演，寫著「12月26日 聖誕在啦里吧」"><img class="pt" src="polaroid-tall.webp" width="240" height="382" loading="lazy" alt="拍立得卡片範例：兩個小孩坐在玩具機車上，寫著「歡樂聖誕在啦里吧」"></figure>
 </div>
 </section>
 
