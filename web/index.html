@@ -352,19 +352,21 @@ html{scroll-padding-top:150px}
 .music+p,.vy-screen p{color:var(--soft)}
 /* 聖誕拍立得 */
 #polaroid .wrap{position:relative}
-.pstack{position:absolute;right:1%;top:0;width:320px;height:236px;margin:0;box-sizing:border-box;border:11px solid #6E4426;border-radius:5px;background-color:#C08A55;background-image:radial-gradient(rgba(90,52,22,.55) 1px,transparent 1.6px),radial-gradient(rgba(255,226,170,.35) 1px,transparent 1.6px);background-size:7px 7px,11px 11px;background-position:0 0,3px 4px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),inset 0 4px 10px rgba(0,0,0,.35),0 0 0 2px var(--ink),6px 6px 0 2px var(--ink);outline:2px solid #A06A3C;outline-offset:-8px}
-.pstack::before{content:"";position:absolute;inset:-11px;border-radius:5px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px);-webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);padding:11px}
-.pb-title{position:absolute;left:50%;top:-4px;transform:translateX(-50%) rotate(-1.5deg);z-index:3;background:#FFF7E4;border:1.5px solid var(--ink);padding:2px 12px 1px;font:900 14px/1.4 var(--hd);letter-spacing:.3em;color:var(--red);box-shadow:2px 2px 0 rgba(58,34,22,.5)}
-.pb-title::before,.pb-title::after{content:"";position:absolute;top:-5px;width:22px;height:10px;background:rgba(255,248,220,.75);border:1px solid rgba(58,34,22,.15)}
-.pb-title::before{left:-8px;transform:rotate(-20deg)}.pb-title::after{right:-8px;transform:rotate(20deg)}
-.pstack img{position:absolute;display:block;height:auto;filter:drop-shadow(2px 4px 2px rgba(40,20,8,.55))}
-.pstack .pw{left:10px;top:42px;width:172px;transform:rotate(-4deg)}
-.pstack .pt{right:12px;top:30px;width:94px;transform:rotate(5deg)}
-.pin1,.pin2{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;box-shadow:2px 3px 2px rgba(0,0,0,.45)}
-.pin1{left:89px;top:40px;background:radial-gradient(circle at 35% 30%,#FF9A8A,#C7302A 55%,#7A1712)}
-.pin2{right:52px;top:30px;background:radial-gradient(circle at 35% 30%,#8FE0A8,#2E6B48 55%,#173D28)}
-#polaroid .lead{max-width:min(42em,calc(100% - 360px))}
-@media(max-width:860px){#polaroid .lead{max-width:42em}.pstack{position:relative;right:auto;margin:36px auto 6px}}
+/* 教會公布欄：照片清單在下方 script 的 boardPhotos */
+.pboard{position:relative;margin:40px 0 0;min-height:300px;padding:40px 26px 30px;border:14px solid #6E4426;border-radius:6px;background-color:#C08A55;background-image:radial-gradient(rgba(90,52,22,.55) 1px,transparent 1.6px),radial-gradient(rgba(255,226,170,.35) 1px,transparent 1.6px);background-size:7px 7px,11px 11px;background-position:0 0,3px 4px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),inset 0 5px 12px rgba(0,0,0,.35),0 0 0 2px var(--ink),7px 7px 0 2px var(--ink);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;align-content:center;gap:26px 34px}
+.pb-title{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(-1.5deg);z-index:3;background:#FFF7E4;border:1.5px solid var(--ink);padding:3px 16px 2px;font:900 16px/1.4 var(--hd);letter-spacing:.3em;color:var(--red);box-shadow:2px 2px 0 rgba(58,34,22,.5);white-space:nowrap}
+.pb-title::before,.pb-title::after{content:"";position:absolute;top:-5px;width:24px;height:10px;background:rgba(255,248,220,.75);border:1px solid rgba(58,34,22,.15)}
+.pb-title::before{left:-9px;transform:rotate(-20deg)}.pb-title::after{right:-9px;transform:rotate(20deg)}
+.pcard{position:relative;margin:0;transform:rotate(-3deg)}
+.pcard:nth-child(3n+1){transform:rotate(4deg) translateY(8px)}
+.pcard:nth-child(4n){transform:rotate(-1.5deg) translateY(-4px)}
+.pcard img{display:block;height:170px;width:auto;filter:drop-shadow(2px 4px 2px rgba(40,20,8,.55))}
+.pcard::before{content:"";position:absolute;left:50%;top:-5px;margin-left:-7px;z-index:2;width:14px;height:14px;border-radius:50%;box-shadow:2px 3px 2px rgba(0,0,0,.45);background:radial-gradient(circle at 35% 30%,#FF9A8A,#C7302A 55%,#7A1712)}
+.pcard:nth-child(3n+1)::before{background:radial-gradient(circle at 35% 30%,#8FE0A8,#2E6B48 55%,#173D28)}
+.pcard:nth-child(3n)::before{background:radial-gradient(circle at 35% 30%,#FFE9A0,#E8A93A 55%,#8A5A12)}
+.pnote{align-self:center;width:150px;background:#FFF7E4;padding:14px 14px 12px;font:15px/1.6 var(--rd);color:var(--ink);text-align:center;transform:rotate(2deg);box-shadow:2px 4px 3px rgba(40,20,8,.45);position:relative;background-image:repeating-linear-gradient(transparent 0 23px,rgba(46,107,72,.25) 23px 24px)}
+.pnote::before{content:"";position:absolute;left:50%;top:-8px;width:48px;margin-left:-24px;height:14px;background:rgba(255,248,220,.75);border:1px solid rgba(58,34,22,.15);transform:rotate(-4deg)}
+@media(max-width:600px){.pboard{padding:36px 12px 22px;gap:20px 16px;border-width:11px}.pcard img{height:112px}.pnote{width:128px;font-size:14px}}
 /* 報名：剪下來的報名券 */
 .join h3{color:var(--red)}
 .signup{border:2px dashed var(--ink);box-shadow:none;background:#FFF7E4;position:relative}
@@ -506,7 +508,7 @@ h2{font-size:30px}
 <p class="lead">把自己的照片做成聖誕拍立得卡片：現場拍照或選一張照片，加上濾鏡、文字和聖誕插圖，做好就能下載保存或列印。歡迎先來玩玩看。</p>
 <a class="btn3d" href="https://minihanagu-hue.github.io/laliba-christmas/polaroid/" target="_blank" rel="noopener">開啟聖誕拍立得 ↗</a>
 <p class="mapnote">照片只在你的手機或電腦上處理，不會上傳。</p>
-<figure class="pstack"><span class="pb-title" aria-hidden="true">公布欄</span><span class="pin1" aria-hidden="true"></span><span class="pin2" aria-hidden="true"></span><img class="pw" src="polaroid-wide.webp" width="440" height="350" loading="lazy" alt="拍立得卡片範例：小朋友在教會聖誕晚會表演，寫著「12月26日 聖誕在啦里吧」"><img class="pt" src="polaroid-tall.webp" width="240" height="382" loading="lazy" alt="拍立得卡片範例：兩個小孩坐在玩具機車上，寫著「歡樂聖誕在啦里吧」"></figure>
+<div class="pboard" id="pboard" role="group" aria-label="教會公布欄：聖誕拍立得作品"><span class="pb-title" aria-hidden="true">公布欄</span></div>
 </div>
 </section>
 
@@ -580,6 +582,14 @@ h2{font-size:30px}
 </div>
 </footer>
 
+<script>
+/* 公布欄照片：新增一張 = 把圖檔放進 web/ 資料夾，再在這裡加一行 */
+const boardPhotos=[
+{src:'polaroid-wide.webp',alt:'拍立得卡片範例：小朋友在教會聖誕晚會表演，寫著「12月26日 聖誕在啦里吧」'},
+{src:'polaroid-tall.webp',alt:'拍立得卡片範例：兩個小孩坐在玩具機車上，寫著「歡樂聖誕在啦里吧」'},
+];
+document.getElementById('pboard').insertAdjacentHTML('beforeend',boardPhotos.map(p=>`<figure class="pcard"><img src="${p.src}" alt="${p.alt}" loading="lazy"></figure>`).join('')+'<p class="pnote">更多聖誕拍立得<br>陸續貼上來</p>');
+</script>
 <script>
 {
 const TBD='<span class="tag">待確認</span>',TEMP='<span class="tag">暫定</span>';
