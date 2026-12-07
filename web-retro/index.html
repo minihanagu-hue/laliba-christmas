@@ -269,6 +269,20 @@ html{scroll-padding-top:150px}
 .osd .rec{color:#FF6A55}
 @media(prefers-reduced-motion:no-preference){.osd .blink{animation:osdb 1s steps(1) infinite}@keyframes osdb{50%{opacity:0}}}
 .h-night>.bulbs{position:absolute;left:0;right:0;bottom:0;z-index:2}
+/* 活動宗旨：三塊老招牌 */
+.aims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px;margin-top:26px;position:relative}
+.aims-k{grid-column:1/-1;font:20px/1 var(--px);letter-spacing:.2em;color:var(--gold)}
+.aim{position:relative;background:var(--red);color:#FFF3D6;border:3px solid #FFF3D6;outline:2px solid var(--ink);border-radius:6px;padding:12px 12px 12px;box-shadow:5px 5px 0 rgba(0,0,0,.55);text-align:center}
+.aim.a2{background:var(--grn);transform:rotate(1deg)}
+.aim.a3{background:var(--gold);color:var(--ink);transform:rotate(-1.2deg)}
+.aim.a1{transform:rotate(-.8deg)}
+.aim::before,.aim::after{content:"";position:absolute;top:-9px;width:8px;height:8px;border-radius:50%;background:#FFE08A;box-shadow:0 0 8px #FFD36A,0 0 2px #fff}
+.aim::before{left:12px}.aim::after{right:12px}
+.aim b{display:block;font:900 clamp(30px,3.4vw,40px)/1.1 var(--hd);letter-spacing:.18em;padding-left:.18em;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.aim.a3 b{text-shadow:2px 2px 0 rgba(255,255,255,.5)}
+.aim span{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;font-size:13px;line-height:1.5}
+@media(prefers-reduced-motion:no-preference){.aim::before,.aim::after{animation:flick 1.4s ease-in-out infinite alternate}.aim::after{animation-delay:-.7s}}
+@media(max-width:600px){.aims{gap:10px}.aim{padding:10px 6px}.aim b{font-size:26px;letter-spacing:.1em;padding-left:.1em}.aim span{font-size:12px}}
 /* 卡片：印刷感粗框 + 硬陰影 */
 .card,.route li{background:var(--card);border:2px solid var(--ink);box-shadow:var(--sh)}
 :root .act{border-color:var(--ink)}
@@ -368,6 +382,12 @@ h2{font-size:30px}
 <p class="kick">115年冬季聖誕市集暨銀青共創文化交流活動</p>
 <h1>聖誕走進部落<br>點亮啦里吧</h1>
 <p class="sub">天黑之後，沿著斜坡一戶一戶亮起來。來逛家戶市集、看燈、聽歌，陪 vuvu 過聖誕。</p>
+<div class="aims" role="group" aria-label="活動宗旨">
+<p class="aims-k">活動宗旨</p>
+<div class="aim a1"><b>歡樂</b><span>逛家戶市集、玩柑仔店懷舊遊戲，老少一起同樂</span></div>
+<div class="aim a2"><b>陪伴</b><span>vuvu 的聖誕心願，青年陪長輩過一個溫暖的聖誕</span></div>
+<div class="aim a3"><b>感恩</b><span>點亮家家戶戶的燈火，一起感恩分享這一年</span></div>
+</div>
 <div class="facts"></div>
 </div>
 <div class="bulbs" aria-hidden="true"></div>
