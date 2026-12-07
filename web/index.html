@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>點亮啦里吧聖誕市集</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&family=Huninn&family=VT323&display=swap">
 <style>
 /* VOICE occasion: a village Christmas evening
    IDEA the slope at night, every house lit
@@ -212,31 +212,211 @@ h2.arrive{animation:h2glow 1.6s ease-out}
 @keyframes met2{0%{opacity:0;transform:translateX(0) scaleX(.15)}1%{opacity:.8}3%{opacity:.7;transform:translateX(150px) scaleX(1)}4.5%{opacity:0;transform:translateX(210px) scaleX(.7)}100%{opacity:0;transform:translateX(210px) scaleX(.7)}}
 @keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--drift),var(--fall))}}
 </style>
+<style>
+/* ===== RETRO 80s–90s OVERRIDE =====
+   VOICE 台灣八〇、九〇年代的聖誕：柑仔店招牌、大顆彩色燈泡、映像管電視、卡帶與票根
+   COLOUR 舊月曆米黃紙、招牌紅、墨綠、金蔥黃、深咖啡墨色
+   TYPE  Noto Serif TC 900（手寫招牌明體感）+ 粉圓 Huninn + VT323（錄影機螢幕字） */
+:root{color-scheme:light;--hd:'Noto Serif TC','Songti TC',serif;--rd:'Huninn','Noto Sans TC',sans-serif;--px:'VT323',ui-monospace,monospace;
+--bg:#F3E4C4;--alt:#EBD6AE;--card:#FFF7E4;--ink:#3A2216;--soft:#5C4232;--mute:#86705C;--line:#3A2216;--acc:#C7302A;--accbg:#F8D9C6;--hot:#FFF3D6;--hotbg:#2E6B48;--onacc:#FFF3D6;--foot:#2A1810;--footink:#E8D6B6;--red:#C7302A;--grn:#2E6B48;--gold:#E8A93A;--r:10px;--bw:2px;--sh:5px 5px 0 var(--ink)}
+body{background-color:var(--bg);background-image:radial-gradient(rgba(58,34,22,.07) 1px,transparent 1.2px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:6px 6px,200px 200px}
+.alt{background-color:var(--alt);background-image:repeating-linear-gradient(135deg,rgba(199,48,42,.06) 0 14px,transparent 14px 28px)}
+.band{position:relative}
+h2{font-family:var(--hd);font-weight:900;color:var(--red);font-size:clamp(30px,4vw,46px);letter-spacing:.04em;text-shadow:3px 3px 0 var(--gold);display:inline-block}
+h3{font-family:var(--rd);font-weight:400}
+/* 卡帶標籤：每段標題上方的 SIDE A 編號 */
+body{counter-reset:trk}
+section.band{counter-increment:trk}
+section.band>.wrap>h2::before{content:"SIDE A · " counter(trk,decimal-leading-zero);display:block;width:max-content;font:22px/1 var(--px);letter-spacing:.12em;color:var(--ink);text-shadow:none;background:var(--gold);padding:3px 10px 1px;margin-bottom:10px;border-radius:3px;border:2px solid var(--ink);transform:rotate(-1.5deg)}
+h2.arrive{color:var(--red);text-shadow:3px 3px 0 var(--gold);animation:none}
+@media(prefers-reduced-motion:no-preference){h2.arrive{animation:rarrive .7s steps(2) 3}@keyframes rarrive{50%{text-shadow:3px 3px 0 var(--grn)}}}
+.lead{color:var(--soft);font-size:17px}
+/* 彩色燈泡串（跑馬燈） */
+.bulbs{height:30px;position:relative;background:
+radial-gradient(7px 10px at 14px 19px,#E8493B 0 85%,transparent 100%),
+radial-gradient(7px 10px at 42px 19px,#F3C440 0 85%,transparent 100%),
+radial-gradient(7px 10px at 70px 19px,#3E9A5B 0 85%,transparent 100%),
+radial-gradient(7px 10px at 98px 19px,#3C7FD1 0 85%,transparent 100%),
+radial-gradient(3px 3px at 14px 9px,#3A2216 0 90%,transparent 100%),
+radial-gradient(3px 3px at 42px 9px,#3A2216 0 90%,transparent 100%),
+radial-gradient(3px 3px at 70px 9px,#3A2216 0 90%,transparent 100%),
+radial-gradient(3px 3px at 98px 9px,#3A2216 0 90%,transparent 100%),
+linear-gradient(#3A2216,#3A2216) 0 8px/100% 2px no-repeat;background-size:112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,100% 2px;background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,no-repeat;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.bulbs{animation:chase 1.6s steps(4) infinite}@keyframes chase{to{background-position:112px 0,112px 0,112px 0,112px 0,112px 0,112px 0,112px 0,112px 0,0 8px}}}
+.bar .bulbs{position:absolute;left:0;right:0;top:100%;height:30px}
+/* 導覽列：紅色招牌 */
+.bar{background:var(--red);border-bottom:3px solid var(--ink);backdrop-filter:none;color:#FFF3D6}
+.bar b{font-family:var(--hd);font-weight:900;font-size:21px;color:#FFF3D6;letter-spacing:.1em;text-shadow:2px 2px 0 var(--ink)}
+.links a{color:#FBE3C2;font-family:var(--rd);font-size:15px}
+.links a:hover{color:#fff;text-shadow:none}
+.links a[href^="#"]::after{background:var(--gold);box-shadow:none;height:3px}
+.links a.on{color:#FFE08A;text-shadow:none;animation:none}
+.links a.pop{animation:none}
+.links a.to3d{color:#FFF3D6;background:var(--ink);padding:2px 10px;border-radius:4px}
+html{scroll-padding-top:150px}
+/* 主視覺：映像管電視播放中 */
+.h-night{border-bottom:3px solid var(--ink)}
+.h-night::before{background:linear-gradient(90deg,rgba(4,10,15,.55),rgba(4,10,15,.25) 40%,rgba(4,10,15,0) 65%)}
+.h-night::after{opacity:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);mix-blend-mode:multiply}
+.h-night .wrap{z-index:2;padding-top:clamp(56px,8vw,104px)}
+.h-night .kick{display:inline-block;background:var(--gold);color:var(--ink);font-family:var(--rd);font-size:15px;padding:4px 12px;border:2px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink)}
+.h-night h1{font-family:var(--hd);font-weight:900;letter-spacing:.06em;color:#FFF3D6;text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--red),6px 6px 0 #6E1612,0 0 30px rgba(232,169,58,.35);margin-top:16px}
+.h-night .sub{font-family:var(--rd);color:#F2E6CF}
+.h-night .facts{border-top:2px dashed rgba(232,169,58,.7)}
+.h-night .fact strong{color:var(--gold);font-family:var(--rd);font-weight:400}
+.osd{position:absolute;z-index:2;top:46px;right:max(5vw,16px);font:clamp(22px,2.6vw,32px)/1.05 var(--px);color:#F4F1E4;text-shadow:2px 2px 0 rgba(0,0,0,.6);text-align:right;letter-spacing:.06em;pointer-events:none}
+.osd .rec{color:#FF6A55}
+@media(prefers-reduced-motion:no-preference){.osd .blink{animation:osdb 1s steps(1) infinite}@keyframes osdb{50%{opacity:0}}}
+.h-night>.bulbs{position:absolute;left:0;right:0;bottom:0;z-index:2}
+/* 活動宗旨：三塊老招牌 */
+.aims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px;margin-top:26px;position:relative}
+.aims-k{grid-column:1/-1;font:20px/1 var(--px);letter-spacing:.2em;color:var(--gold)}
+.aim{position:relative;background:var(--red);color:#FFF3D6;border:3px solid #FFF3D6;outline:2px solid var(--ink);border-radius:6px;padding:12px 12px 12px;box-shadow:5px 5px 0 rgba(0,0,0,.55);text-align:center}
+.aim.a2{background:var(--grn);transform:rotate(1deg)}
+.aim.a3{background:var(--gold);color:var(--ink);transform:rotate(-1.2deg)}
+.aim.a1{transform:rotate(-.8deg)}
+.aim::before,.aim::after{content:"";position:absolute;top:-9px;width:8px;height:8px;border-radius:50%;background:#FFE08A;box-shadow:0 0 8px #FFD36A,0 0 2px #fff}
+.aim::before{left:12px}.aim::after{right:12px}
+.aim b{display:block;font:900 clamp(30px,3.4vw,40px)/1.1 var(--hd);letter-spacing:.18em;padding-left:.18em;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.aim.a3 b{text-shadow:2px 2px 0 rgba(255,255,255,.5)}
+.aim span{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;font-size:13px;line-height:1.5}
+@media(prefers-reduced-motion:no-preference){.aim::before,.aim::after{animation:flick 1.4s ease-in-out infinite alternate}.aim::after{animation-delay:-.7s}}
+@media(max-width:600px){.aims{gap:10px}.aim{padding:10px 6px}.aim b{font-size:26px;letter-spacing:.1em;padding-left:.1em}.aim span{font-size:12px}}
+/* 卡片：印刷感粗框 + 硬陰影 */
+.card,.route li{background:var(--card);border:2px solid var(--ink);box-shadow:var(--sh)}
+:root .act{border-color:var(--ink)}
+.where{color:var(--red);font-family:var(--rd);font-weight:400}
+.tag{text-shadow:none;border-radius:3px;font-weight:400;font-family:var(--rd);letter-spacing:.05em}
+.chip{border:2px solid var(--ink);background:var(--card);font-family:var(--rd);box-shadow:2px 2px 0 var(--ink)}
+.chip.on{background:var(--gold);border-color:var(--ink)}
+.chip .k{background:var(--red);color:#FFF3D6;font-family:var(--px);font-size:19px}
+.chip:active{transform:translate(2px,2px);box-shadow:none}
+.btn3d,.formbtn{background:var(--red);color:#FFF3D6;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:8px;font-family:var(--rd);font-weight:400;font-size:17px}
+.btn3d:hover,.formbtn:hover{filter:none;background:#A92520}
+.btn3d:active,.formbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+/* 宣傳影片：手提小電視 */
+.tv{position:relative;background:linear-gradient(160deg,#5A4436,#3A2A20);border:2px solid var(--ink);border-radius:26px;padding:18px 18px 54px;box-shadow:var(--sh)}
+.tv video{border:0;border-radius:18px/14px;box-shadow:inset 0 0 0 2px #000,0 0 0 4px #1d140e}
+.tv::before{content:"";position:absolute;left:24px;bottom:18px;width:56%;height:16px;background:repeating-linear-gradient(90deg,#1d140e 0 4px,transparent 4px 8px);border-radius:3px}
+.tv::after{content:"";position:absolute;right:22px;bottom:12px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E8D6B6,#8A6A48 60%,#3A2216);box-shadow:-40px 0 0 -4px #C9A877,-40px 0 0 -2px #3A2216}
+.tv-label{position:absolute;left:24px;top:-15px;background:var(--gold);border:2px solid var(--ink);font:18px/1 var(--px);padding:4px 10px 2px;border-radius:3px;letter-spacing:.1em}
+.promo p{font-size:17px}
+
+/* 宣傳影片：三台電視並排 */
+.tvrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px;align-items:start}
+.tvitem{margin:0}
+.tvitem .tv video{object-fit:cover;background:#000;border:0}
+.tvitem .tv video,.tvitem .bars{display:block;width:100%;aspect-ratio:9/16;border-radius:18px/14px;box-shadow:inset 0 0 0 2px #000,0 0 0 4px #1d140e}
+.bars{position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(90deg,#C9C9C9 0 14.28%,#D8D22E 0 28.56%,#2EC4C9 0 42.84%,#2FBF3A 0 57.12%,#C43DBE 0 71.4%,#C73A2E 0 85.68%,#2E3AC4 0) top/100% 68% no-repeat,linear-gradient(90deg,#2E3AC4 0 14.28%,#141414 0 28.56%,#C43DBE 0 42.84%,#141414 0 57.12%,#2EC4C9 0 71.4%,#141414 0 85.68%,#C9C9C9 0) 0 68%/100% 8% no-repeat,linear-gradient(90deg,#0E2A4A 0 18%,#F4F4F4 0 36%,#2A0E4A 0 54%,#141414 0) bottom/100% 24% no-repeat}
+.tvitem .bars{display:grid}
+.bars::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.bars span{position:relative;z-index:1;background:#141414;color:#F4F1E4;font:900 clamp(18px,2vw,24px)/1 var(--hd);letter-spacing:.2em;padding:10px 14px 10px 18px;border:2px solid #F4F1E4}
+@media(prefers-reduced-motion:no-preference){.bars span{animation:osdb 1.6s steps(1) infinite}}
+.tvitem figcaption{margin-top:14px;font-family:var(--rd);font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tvitem figcaption b{font:22px/1 var(--px);letter-spacing:.08em;background:var(--ink);color:#FFF3D6;padding:3px 8px 1px;border-radius:3px;font-weight:400}
+@media(max-width:760px){
+.tvrow{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(-1*max(5vw,16px));padding:16px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);overscroll-behavior-x:contain}
+.tvitem{flex:0 0 min(74vw,300px);scroll-snap-align:start}
+}
+/* 地圖 */
+.mapbox{border:2px solid var(--ink);box-shadow:var(--sh)}
+.pin.on{border-color:var(--red);box-shadow:0 0 0 6px rgba(199,48,42,.35)}
+.pin.on::after{border-color:var(--red)}
+.mapnote{color:var(--mute)}
+.route li.main{background:#FCE7A8}
+.route li::before{color:var(--red);font-family:var(--rd);font-weight:400}
+.times b{font-family:var(--px);font-size:21px;color:var(--red);font-weight:400}
+/* 時間流程：一張張票根 */
+.sched li{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:8px;margin-bottom:14px;padding:16px 20px;box-shadow:4px 4px 0 var(--ink);grid-template-columns:8.4em minmax(0,1fr) auto}
+.sched li:last-child{border-bottom:2px solid var(--ink)}
+.sched li::before{content:"";position:absolute;top:10px;bottom:10px;left:calc(20px + 8.4em + 6px);border-left:2px dashed var(--mute)}
+.sched .t{font-family:var(--px);font-weight:400;font-size:26px;letter-spacing:.02em;color:var(--red)}
+.sched .key{background:#FCE7A8}
+.sched .key .t{color:var(--grn)}
+.sched .z{border:2px solid var(--ink);color:var(--ink);font-family:var(--rd);background:var(--card)}
+.sched .z:hover{background:var(--gold);color:var(--ink)}
+/* 活動內容：柑仔店價目牌 */
+.act{position:relative;padding-top:30px}
+.act::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:12px;border:2px solid var(--ink);border-radius:var(--r) var(--r) 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 16px,#FFF3D6 16px 32px)}
+.act:nth-child(3n+2)::before{background:repeating-linear-gradient(90deg,var(--grn) 0 16px,#FFF3D6 16px 32px)}
+.act:nth-child(3n)::before{background:repeating-linear-gradient(90deg,var(--gold) 0 16px,#FFF3D6 16px 32px)}
+.act h3{font-size:22px}
+/* 活動音樂：木頭音響櫃 */
+.music{--acc:#F0B648;--onacc:#2A1810;--card:#2B1D14;--line:#6B4A30;--soft:#E8D6B6;--mute:#C0A483;--ink:#F6EAD2}
+.vy-screen{background:linear-gradient(160deg,#4A3A30,#2A1E17);border:2px solid #3A2216;border-radius:22px;box-shadow:5px 5px 0 #3A2216}
+.vy-video{border-radius:20px/16px;box-shadow:0 0 0 4px #150E0A}
+.vy-video::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45) 100%)}
+.vy-deck{background:repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 3px,transparent 3px 9px,rgba(255,255,255,.04) 9px 11px,transparent 11px 19px),linear-gradient(160deg,#7A4E2E,#4E2F1A);border:2px solid #3A2216;box-shadow:5px 5px 0 #3A2216;color:var(--ink)}
+.vy-mono{font-family:var(--px);font-size:17px;letter-spacing:.1em}
+.vy-meta h3{font-family:var(--hd);font-weight:900}
+.music+p,.vy-screen p{color:var(--soft)}
+/* 聖誕拍立得 */
+#polaroid .wrap{position:relative}
+#polaroid .wrap::after{content:"";position:absolute;right:2%;top:0;width:150px;height:176px;background:#FFFDF6;border:2px solid var(--ink);box-shadow:var(--sh);transform:rotate(6deg);background-image:url('promo-poster.jpg');background-size:126px 126px;background-position:12px 12px;background-repeat:no-repeat}
+@media(max-width:860px){#polaroid .wrap::after{display:none}}
+#polaroid .lead{max-width:min(42em,calc(100% - 190px))}
+@media(max-width:860px){#polaroid .lead{max-width:42em}}
+/* 報名：剪下來的報名券 */
+.join h3{color:var(--red)}
+.signup{border:2px dashed var(--ink);box-shadow:none;background:#FFF7E4;position:relative}
+.signup::before{content:"✂";position:absolute;top:-17px;left:28px;font-size:22px;color:var(--ink);background:#FFF7E4;border:2px dashed var(--ink);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;line-height:1}
+.signup h3{font-family:var(--hd);font-weight:900;color:var(--red)}
+.signup p b{color:var(--grn);font-family:var(--rd);font-weight:400;font-size:15px}
+.signup .due{background:var(--red);color:#FFF3D6;font-family:var(--rd);font-weight:400;border-radius:3px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.qr{border:2px solid var(--ink);border-radius:4px}
+/* 參與須知：便條紙 */
+.note{background:#FFF7E4;border:2px solid var(--ink);border-top:12px solid var(--grn);border-radius:4px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.note:nth-child(2n){border-top-color:var(--red)}
+.note:nth-child(3n){border-top-color:var(--gold)}
+.note h3{font-family:var(--rd)}
+/* 頁尾 */
+.foot{border-top:3px solid var(--ink)}
+.foot>.bulbs{position:absolute;left:0;right:0;top:-32px}
+.foot b{font-family:var(--hd);font-weight:900;color:#FFE08A}
+@media(max-width:600px){
+.sched li::before{display:none}
+.sched li{grid-template-columns:minmax(0,1fr)}
+.sched .t{border-bottom:2px dashed var(--mute);padding-bottom:4px}
+.osd{top:40px;font-size:20px}
+.h-night .wrap{padding-top:104px}
+h2{font-size:30px}
+}
+</style>
 
 <nav class="bar" aria-label="頁面導覽"><div class="wrap">
 <b>點亮啦里吧</b>
 <div class="links"><a href="#promo">宣傳影片</a><a href="#map">活動地圖</a><a href="#schedule">時間流程</a><a href="#activities">活動內容</a><a href="#music">活動音樂</a><a href="#polaroid">聖誕拍立得</a><a href="#join">報名參加</a><a href="#notes">參與須知</a><a class="to3d" href="https://minihanagu-hue.github.io/lalibar-3d-map/#xmas">3D 導覽地圖 ↗</a></div>
-</div></nav>
+</div><div class="bulbs" aria-hidden="true"></div></nav>
 
 
 <header class="hero h-night band">
 <svg id="scene" aria-hidden="true"></svg>
 <svg id="sceneM" aria-hidden="true" preserveAspectRatio="xMaxYMax slice"></svg>
+<div class="osd" aria-hidden="true"><span class="blink">▶</span> PLAY&nbsp;&nbsp;SP<br><span class="rec">●</span> DEC.26 PM4:00</div>
 <div class="wrap">
 <p class="kick">115年冬季聖誕市集暨銀青共創文化交流活動</p>
 <h1>聖誕走進部落<br>點亮啦里吧</h1>
 <p class="sub">天黑之後，沿著斜坡一戶一戶亮起來。來逛家戶市集、看燈、聽歌，陪 vuvu 過聖誕。</p>
+<div class="aims" role="group" aria-label="活動宗旨">
+<p class="aims-k">活動宗旨</p>
+<div class="aim a1"><b>歡樂</b><span>逛家戶市集、玩柑仔店懷舊遊戲，老少一起同樂</span></div>
+<div class="aim a2"><b>陪伴</b><span>vuvu 的聖誕心願，青年陪長輩過一個溫暖的聖誕</span></div>
+<div class="aim a3"><b>感恩</b><span>點亮家家戶戶的燈火，一起感恩分享這一年</span></div>
+</div>
 <div class="facts"></div>
 </div>
+<div class="bulbs" aria-hidden="true"></div>
 </header>
 
 
 <section class="band alt" id="promo">
 <div class="wrap">
 <h2>活動宣傳影片</h2>
-<div class="promo">
-<video src="promo.mp4" poster="promo-poster.jpg" controls playsinline preload="metadata" aria-label="聖誕走進部落・點亮啦里吧 活動宣傳影片"></video>
-<div><p>一分鐘看懂今年的聖誕：「那一年，我們一起過聖誕。」歡迎分享給家人朋友，12 月 26 日一起回部落點亮啦里吧。</p></div>
+<p class="lead">一分鐘看懂今年的聖誕：「那一年，我們一起過聖誕。」集結了大家的心願與祝福，歡迎分享出去，希望家人朋友 12 月 26 日一起回部落點亮啦里吧。</p>
+<div class="tvrow">
+<figure class="tvitem"><div class="tv"><span class="tv-label" aria-hidden="true">CH 12</span><video src="promo.mp4" poster="promo-poster.jpg" controls playsinline preload="metadata" aria-label="聖誕走進部落・點亮啦里吧 活動宣傳影片"></video></div><figcaption><b>影片 1</b>聖誕走進部落・點亮啦里吧</figcaption></figure>
+<figure class="tvitem soon"><div class="tv"><span class="tv-label" aria-hidden="true">CH 13</span><div class="bars" role="img" aria-label="影片 2 待上架"><span>敬請期待</span></div></div><figcaption><b>影片 2</b><span class="tag">待上架</span></figcaption></figure>
+<figure class="tvitem soon"><div class="tv"><span class="tv-label" aria-hidden="true">CH 14</span><div class="bars" role="img" aria-label="影片 3 待上架"><span>敬請期待</span></div></div><figcaption><b>影片 3</b><span class="tag">待上架</span></figcaption></figure>
 </div>
 </div>
 </section>
@@ -383,6 +563,7 @@ h2.arrive{animation:h2glow 1.6s ease-out}
 </section>
 
 <footer class="foot band">
+<div class="bulbs" aria-hidden="true"></div>
 <div class="wrap">
 <b>聖誕走進部落・點亮啦里吧</b>
 <p>主辦：臺東縣大竹高溪生態文化保育協會｜合作：啦里吧文健站、台坂文健站</p>

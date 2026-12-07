@@ -3,6 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&family=Iansui&family=Klee+One:wght@600&family=Yomogi&family=Zen+Kurenaido&family=Hachi+Maru+Pop&family=Yusei+Magic&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=Caveat:wght@600&family=Mountains+of+Christmas:wght@700&family=Dancing+Script:wght@700&family=Pacifico&family=Great+Vibes&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=VT323&display=swap">
 <style>
 /* VOICE occasion, warm and playful but tidy: a photo booth table at night
    IDEA an instant-film photo booth: the polaroid itself is the working object
@@ -96,14 +97,120 @@ ol.steps b{color:var(--ink)}
 @media(max-width:420px){.tab{font-size:14px}.presets{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
 @media(prefers-reduced-motion:reduce){#cv{transform:none}}
 </style>
+<style>
+/* ===== RETRO 80s–90s OVERRIDE（與 web-retro 同一套視覺）=====
+   VOICE 八〇、九〇年代的街角照相館：紅色招牌、彩色燈泡串、木頭櫃台、錄影機字幕、沖印單
+   COLOUR 舊月曆米黃紙、招牌紅、墨綠、金蔥黃、深咖啡墨色
+   TYPE  Noto Serif TC 900 招牌字 + 粉圓 Huninn + VT323 錄影機字 */
+:root{color-scheme:light;--bg:#F3E4C4;--bg2:#EBD6AE;--panel:#FFF7E4;--line:#3A2216;--ink:#3A2216;--muted:#6E5644;--gold:#E8A93A;--red:#C7302A;--pine:#2E6B48;--cream:#FFF3D6;--hd:'Noto Serif TC','Songti TC',serif;--rd:Huninn,'Noto Sans TC',sans-serif;--px:VT323,'Share Tech Mono',ui-monospace,monospace;--sh:5px 5px 0 #3A2216}
+body{background-color:var(--bg);color:var(--ink);background-image:radial-gradient(rgba(58,34,22,.07) 1px,transparent 1.2px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:6px 6px,200px 200px}
+/* 招牌 */
+.top{position:relative;background:var(--red);border-bottom:3px solid var(--ink);color:var(--cream);padding-top:16px;padding-bottom:14px;margin-bottom:44px;align-items:center}
+.top h1{font-family:var(--hd);font-weight:900;letter-spacing:.1em;color:var(--cream);text-shadow:2px 2px 0 var(--ink),4px 4px 0 #6E1612}
+.top h1::before{content:"啦里吧照相館";display:block;width:max-content;font:18px/1 var(--px);letter-spacing:.14em;color:var(--ink);text-shadow:none;background:var(--gold);border:2px solid var(--ink);border-radius:3px;padding:3px 8px 1px;margin-bottom:8px;transform:rotate(-2deg)}
+.top p{color:#FBE3C2;font-family:var(--rd);font-size:15px}
+.bulbs{position:absolute;left:0;right:0;top:100%;height:30px;pointer-events:none;background:
+radial-gradient(7px 10px at 14px 19px,#E8493B 0 85%,transparent 100%),
+radial-gradient(7px 10px at 42px 19px,#F3C440 0 85%,transparent 100%),
+radial-gradient(7px 10px at 70px 19px,#3E9A5B 0 85%,transparent 100%),
+radial-gradient(7px 10px at 98px 19px,#3C7FD1 0 85%,transparent 100%),
+radial-gradient(3px 3px at 14px 9px,#3A2216 0 90%,transparent 100%),
+radial-gradient(3px 3px at 42px 9px,#3A2216 0 90%,transparent 100%),
+radial-gradient(3px 3px at 70px 9px,#3A2216 0 90%,transparent 100%),
+radial-gradient(3px 3px at 98px 9px,#3A2216 0 90%,transparent 100%),
+linear-gradient(#3A2216,#3A2216) 0 8px/100% 2px no-repeat;background-size:112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,112px 30px,100% 2px;background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,no-repeat}
+@media(prefers-reduced-motion:no-preference){.bulbs{animation:chase 1.6s steps(4) infinite}@keyframes chase{to{background-position:112px 0,112px 0,112px 0,112px 0,112px 0,112px 0,112px 0,112px 0,0 8px}}}
+/* 預覽台：木頭櫃 + 映像管字幕 */
+.stage{top:12px;border-radius:14px;border:2px solid var(--ink);box-shadow:var(--sh);padding:14px 16px 16px;color:#F6EAD2;background:repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 3px,transparent 3px 9px,rgba(255,255,255,.04) 9px 11px,transparent 11px 19px),linear-gradient(160deg,#7A4E2E,#4E2F1A)}
+.vcr{display:flex;justify-content:space-between;align-items:center;gap:10px;font:clamp(18px,2vw,22px)/1 var(--px);letter-spacing:.08em;color:#F4F1E4;text-shadow:2px 2px 0 rgba(0,0,0,.6);background:#1d140e;border:2px solid #150E0A;border-radius:8px;padding:6px 12px 4px;box-shadow:inset 0 0 0 2px #3A2A20}
+.vcr .rec{color:#FF6A55}
+@media(prefers-reduced-motion:no-preference){.vcr .blink{animation:osdb 1s steps(1) infinite}@keyframes osdb{50%{opacity:0}}}
+.wrap{border-radius:10px;background:radial-gradient(ellipse at 50% 40%,rgba(255,224,160,.22),transparent 65%),#2B1D14;box-shadow:inset 0 0 0 2px #150E0A,inset 0 0 40px rgba(0,0,0,.55)}
+.wrap::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
+#cv{position:relative;z-index:1;box-shadow:0 2px 3px rgba(0,0,0,.4),8px 10px 0 rgba(0,0,0,.35)}
+.demo{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:3px;font-family:var(--rd);z-index:1;box-shadow:3px 3px 0 var(--ink)}
+.bar .hint{color:#E8D6B6}
+.stage .btn{background:#F6EAD2;color:var(--ink)}
+.stage .btn:hover{background:#FFF3D6}
+.selbar{background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 #150E0A}
+/* 按鈕 */
+.btn{border:2px solid var(--ink);background:var(--panel);border-radius:8px;box-shadow:3px 3px 0 var(--ink);font-family:var(--rd)}
+.btn:hover{background:#FFF3D6}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.main{background:var(--red);border-color:var(--ink);color:var(--cream);font-weight:400}
+.btn.main:hover{background:#A92520}
+.btn.gold{background:var(--gold);border-color:var(--ink);color:var(--ink);font-weight:400}
+.btn.gold:hover{background:#F0B648}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+/* 工具面板：卡帶盒 */
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:12px;box-shadow:var(--sh)}
+.tabs{background:var(--bg2);border-bottom:2px solid var(--ink);gap:0}
+.tab{color:var(--muted);font-family:var(--rd);border-bottom:0;border-right:2px solid var(--ink)}
+.tab:last-child{border-right:0}
+.tab:hover{color:var(--ink);background:#F3E4C4}
+.tab[aria-selected=true]{color:var(--cream);background:var(--red);text-shadow:1px 1px 0 var(--ink)}
+.pane h2{font-family:var(--hd);font-weight:900;color:var(--red);font-size:26px;letter-spacing:.04em;text-shadow:2px 2px 0 var(--gold)}
+.pane h2::before{content:"SIDE A · " attr(data-n);display:block;width:max-content;font:19px/1 var(--px);letter-spacing:.12em;color:var(--ink);text-shadow:none;background:var(--gold);padding:3px 9px 1px;margin-bottom:8px;border-radius:3px;border:2px solid var(--ink);transform:rotate(-1.5deg)}
+.pane h3{font-family:var(--rd);font-weight:400;font-size:16px;color:var(--ink)}
+.note{color:var(--muted)}
+.chip{border:2px solid var(--ink);background:var(--panel);border-radius:6px;box-shadow:2px 2px 0 var(--ink);font-family:var(--rd)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--ink);color:var(--ink);font-weight:400}
+.chip:active{transform:translate(2px,2px);box-shadow:none}
+label.sl output{color:var(--red);font:20px/1 var(--px)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#D9C3A0;box-shadow:inset 0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#D9C3A0;box-shadow:inset 0 0 0 1px var(--ink)}
+input[type=range]::-webkit-slider-thumb{background:var(--red);border:2px solid var(--ink);border-radius:4px;width:18px;height:24px;margin-top:-9px}
+input[type=range]::-moz-range-thumb{background:var(--red);border:2px solid var(--ink);border-radius:4px;width:14px;height:20px}
+textarea,input[type=text]{background:#FFFDF6;border:2px solid var(--ink);border-radius:6px;color:var(--ink)}
+textarea:focus,input[type=text]:focus{outline:3px solid var(--gold);outline-offset:0}
+.pre{color:var(--muted);font-family:var(--rd)}
+.pre canvas{border:2px solid var(--ink);border-radius:3px}
+.pre[aria-pressed=true]{border-color:var(--red);color:var(--ink);background:var(--gold)}
+.stk button{background:#FFFDF6;border:2px solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink);color:var(--ink);font-family:var(--rd)}
+.stk button:hover{background:#FCE7A8}
+.stk button:active{transform:translate(2px,2px);box-shadow:none}
+.stk.dark button{background:#2B1D14;color:#F6EAD2}
+.stk.dark button:hover{background:#4E2F1A}
+.sw button{border:2px solid var(--ink);border-radius:6px}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--red)}
+.sw button span{color:var(--muted);font-family:var(--rd)}
+.colors button{border:2px solid var(--ink)}
+.colors button[aria-pressed=true]{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--red)}
+.fontbtn{border:2px solid var(--ink);background:#FFFDF6;color:var(--ink);border-radius:6px}
+.fontbtn span{color:var(--muted)}
+.fontbtn[aria-pressed=true]{box-shadow:0 0 0 3px var(--red);border-color:var(--ink);background:#FCE7A8}
+/* 下載：沖印單票根 */
+.out{position:relative;background:#FFFDF6;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px 14px 20px;border-left:12px solid var(--pine)}
+.out:nth-of-type(2){border-left-color:var(--red)}
+.out:nth-of-type(3){border-left-color:var(--gold)}
+.out b{font-family:var(--hd);font-weight:900;font-size:18px;color:var(--ink)}
+.out .btn{position:relative}
+.out::after{content:"";position:absolute;top:8px;bottom:8px;right:calc(16px + 5.2em);border-left:2px dashed #B49A7C}
+#msg{color:var(--pine);font-family:var(--rd)}
+.resbox{background:#EBD6AE;border:2px dashed var(--ink);border-radius:8px}
+ol.steps{color:var(--muted)}
+ol.steps b{color:var(--red);font-weight:400;font-family:var(--rd)}
+.wrap{height:min(calc(100svh - 250px),740px)}
+@media(max-width:860px){.stage{padding:10px}.wrap{height:min(56svh,540px)}.top{margin-bottom:40px}}
+@media(max-width:520px){.selbar{grid-template-columns:minmax(0,1fr)}.out::after{display:none}.pane h2{font-size:23px}}
+.dlist{display:grid;gap:10px;margin-top:8px}
+.ditem{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#FFFDF6;border:2px solid var(--ink);border-radius:6px;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
+.ditem img{width:56px;height:auto;max-height:72px;object-fit:contain;border:1px solid var(--ink);background:#fff;transform:rotate(-2deg)}
+.dtime{font:22px/1 var(--px);color:var(--red);letter-spacing:.05em}
+#dmsg{color:var(--pine);min-height:1.2em}
+@media(max-width:380px){.ditem{grid-template-columns:48px minmax(0,1fr) auto}.ditem img{width:48px}.ditem [data-del]{grid-column:2/-1;justify-self:end}}
+</style>
+
 
 <header class="top">
   <h1>聖誕拍立得</h1>
   <p>歡樂聖誕在啦里吧・放進照片，加上濾鏡、文字和插圖，下載或印出來</p>
+  <div class="bulbs" aria-hidden="true"></div>
 </header>
 
 <div class="app">
   <section class="stage" aria-label="拍立得預覽">
+    <div class="vcr" aria-hidden="true"><span><span class="blink">▶</span> PLAY&nbsp;SP</span><span><span class="rec">●</span> DEC.26 PM4:00</span></div>
     <div class="wrap" id="wrap">
       <canvas id="cv" aria-label="拍立得卡片預覽：拖曳照片可移動，點插圖可移動、縮放與旋轉"></canvas>
       <div class="demo" id="demo">示範畫面・到「照片」換成你的照片</div>
@@ -124,6 +231,7 @@ ol.steps b{color:var(--ink)}
     <div class="bar">
       <button class="btn sm" id="undo" disabled>復原</button>
       <button class="btn sm" id="next">換下一張</button>
+      <button class="btn sm gold" id="saveDraft2">存暫存檔</button>
       <span class="hint" id="hint">拖曳照片移動位置・點插圖可移動、拉右下角縮放旋轉</span>
     </div>
   </section>
@@ -139,7 +247,7 @@ ol.steps b{color:var(--ink)}
     </div>
 
     <div class="pane" data-p="photo">
-      <h2>放入照片</h2>
+      <h2 data-n="01">放入照片</h2>
       <div class="row2">
         <label class="btn main file">選擇照片<input type="file" id="pick" accept="image/*"></label>
         <label class="btn gold file">現場拍照<input type="file" id="shoot" accept="image/*" capture="environment"></label>
@@ -153,13 +261,13 @@ ol.steps b{color:var(--ink)}
     </div>
 
     <div class="pane" data-p="filter" hidden>
-      <h2>濾鏡</h2>
+      <h2 data-n="02">濾鏡</h2>
       <div class="presets" id="presets"></div>
       <div id="sliders" style="display:flex;flex-direction:column;gap:4px"></div>
     </div>
 
     <div class="pane" data-p="text" hidden>
-      <h2>底部文字</h2>
+      <h2 data-n="03">底部文字</h2>
       <textarea id="cap" maxlength="40" aria-label="底部文字（最多兩行）"></textarea>
       <p class="note">選了照片上的文字時，換字體只會改那段文字；沒有選的時候改底部文字。</p>
       <div id="fonts"></div>
@@ -172,26 +280,31 @@ ol.steps b{color:var(--ink)}
     </div>
 
     <div class="pane" data-p="sticker" hidden>
-      <h2>插圖</h2>
+      <h2 data-n="04">插圖</h2>
       <p class="note">點一下加到卡片上。選取插圖後可以改顏色，深色照片上換成白色會更清楚。</p>
       <div id="stkImg"></div>
       <div><h3>彩色小物</h3><p class="note" style="margin-bottom:8px">聖誕帽、麋鹿角和紅鼻子可以拉到人物頭上。</p><div class="stk" id="stk"></div></div>
     </div>
 
     <div class="pane" data-p="frame" hidden>
-      <h2>相框</h2>
+      <h2 data-n="05">相框</h2>
       <div class="sw labeled" id="frames"></div>
       <div><h3>手繪邊框</h3><p class="note" style="margin-bottom:8px">疊在照片四周的手繪插畫。</p><div class="row" id="decos"></div></div>
       <div><h3>邊框顏色</h3><div class="colors" id="decoColors"></div></div>
     </div>
 
     <div class="pane" data-p="done" hidden>
-      <h2>下載與列印</h2>
+      <h2 data-n="06">下載與列印</h2>
       <div class="out"><b>拍立得卡片</b><p class="note">整張卡片含白框，高解析，適合傳給朋友或貼到社群。</p><button class="btn main" data-ex="card">下載</button></div>
       <div class="out"><b>4×6 相片紙</b><p class="note">實際拍立得尺寸排在 4×6 吋相片紙上，附裁切線，印好剪下就是一張拍立得。</p><button class="btn main" data-ex="sheet">下載</button></div>
       <div class="out"><b>instax Link 相印機</b><p class="note">只輸出相片區（底片本身有白框），用 instax mini／SQUARE／WIDE Link App 列印。</p><button class="btn main" data-ex="instax">下載</button></div>
       <p id="msg" role="status"></p>
       <div class="resbox" id="resbox" hidden><img id="result" alt="剛剛輸出的圖片"><p class="note" style="margin-top:8px">下載沒反應時：手機長按這張圖、電腦按右鍵，選「儲存圖片」。</p></div>
+      <div class="drafts"><h3>暫存檔<span id="dcount"></span></h3>
+        <p class="note">做到一半會自動暫存，關掉網頁再打開會接著編輯。想留好幾張慢慢做，可以按「存暫存檔」。暫存檔只存在這台裝置的瀏覽器裡，不會上傳；清除瀏覽資料會一起刪掉。</p>
+        <div class="row" style="margin:10px 0"><button class="btn gold" id="saveDraft">存暫存檔</button></div>
+        <p class="note" id="dmsg" role="status"></p>
+        <div class="dlist" id="dlist"></div></div>
       <div><h3>怎麼印出來</h3>
       <ol class="steps">
         <li><b>相片印表機</b>（SELPHY、Sprocket 等）：下載「4×6 相片紙」，用印表機的 App 開啟並列印。</li>
@@ -588,7 +701,7 @@ tabs.forEach(b => b.onclick = () => openTab(b.dataset.t));
 function usePhoto(file){
   if (!file) return;
   const url = URL.createObjectURL(file), im = new Image();
-  im.onload = () => { snap(); photo = im; isSample = false; photoId++; st.zoom = 1; st.px = 0; st.py = 0; st.rot = 0; syncZoom(); draw(); thumbsDirty = true; };
+  im.onload = () => { snap(); photo = im; photoBlob = file; isSample = false; photoId++; st.zoom = 1; st.px = 0; st.py = 0; st.rot = 0; syncZoom(); draw(); thumbsDirty = true; };
   im.onerror = () => { $('hint').textContent = '這個檔案打不開，請換一張 JPG 或 PNG 照片。'; };
   im.src = url;
 }
@@ -664,7 +777,7 @@ let nextArm = 0;
 $('next').onclick = () => {
   if (!nextArm){ nextArm = setTimeout(() => { nextArm = 0; $('next').textContent = '換下一張'; }, 3000); $('next').textContent = '再按一次：清掉照片和插圖'; return; }
   clearTimeout(nextArm); nextArm = 0; $('next').textContent = '換下一張';
-  snap(); photo = makeSample(); isSample = true; photoId++; st.items = []; st.zoom = 1; st.px = st.py = 0; st.rot = 0; sel = -1; thumbsDirty = true;
+  snap(); photo = makeSample(); photoBlob = null; isSample = true; photoId++; st.items = []; st.zoom = 1; st.px = st.py = 0; st.rot = 0; sel = -1; thumbsDirty = true;
   $('resbox').hidden = true; $('msg').textContent = ''; syncUI(); openTab('photo'); draw();
 };
 
@@ -726,6 +839,74 @@ function syncUI(){
 }
 syncUI(); layout(); draw();
 loadFonts().then(() => { draw(); });
+/* ---------- 暫存檔：自動暫存 + 手動暫存檔（只存在這台裝置的瀏覽器） ---------- */
+let photoBlob = null;
+const DB = (() => { let p = null; return () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('laliba-polaroid', 1); r.onupgradeneeded = () => r.result.createObjectStore('drafts', {keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); })();
+async function dbDo(mode, fn){ const db = await DB(); return new Promise((res, rej) => { const tx = db.transaction('drafts', mode), s = tx.objectStore('drafts'); let out; const q = fn(s); if (q) q.onsuccess = () => { out = q.result; }; tx.oncomplete = () => res(out); tx.onerror = tx.onabort = () => rej(tx.error); }); }
+const dbPut = rec => dbDo('readwrite', s => s.put(rec));
+const dbGet = id => dbDo('readonly', s => s.get(id));
+const dbDel = id => dbDo('readwrite', s => s.delete(id));
+const dbAll = () => dbDo('readonly', s => s.getAll());
+function blobImage(b){ return new Promise((res, rej) => { const u = URL.createObjectURL(b), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; }); }
+async function applySaved(rec){
+  let im = null; if (rec.photo){ try { im = await blobImage(rec.photo); } catch (e) { im = null; } }
+  st = Object.assign(DEF(), JSON.parse(rec.st)); sel = -1;
+  if (im){ photo = im; isSample = false; photoBlob = rec.photo; } else { photo = makeSample(); isSample = true; photoBlob = null; }
+  photoId++; thumbsDirty = true; layerCache.key = '';
+  syncUI(); layout(); loadFonts(st.cap + st.items.map(i => i.text || '').join('')).then(draw); draw();
+}
+/* 自動暫存：每次畫面更新後 0.8 秒存一次 */
+let autoT = 0, autoReady = false, autoPid = -1, autoJ = '';
+function autoSave(){ if (!autoReady) return; clearTimeout(autoT); autoT = setTimeout(async () => {
+  const j = JSON.stringify(st); if (j === autoJ && autoPid === photoId) return;
+  try { await dbPut({id:'__auto', st:j, photo:photoBlob, t:Date.now()}); autoJ = j; autoPid = photoId; } catch (e) {}
+}, 800); }
+const drawNow = draw; draw = function(){ drawNow(); autoSave(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden){ clearTimeout(autoT); autoT = 0; if (autoReady) dbPut({id:'__auto', st:JSON.stringify(st), photo:photoBlob, t:Date.now()}).catch(() => {}); } });
+/* 手動暫存檔 */
+const MAXD = 20;
+function fmtTime(t){ const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+async function thumbBlob(){
+  await loadFonts(st.cap + st.items.map(i => i.text || '').join(''));
+  const F = FMT[st.fmt], keep = sel; sel = -1; const c = document.createElement('canvas'); c.width = 240; c.height = Math.round(240*F.ch/F.cw);
+  paintCard(c.getContext('2d'), c.width, false, false); sel = keep; layerCache.key = ''; draw();
+  return new Promise(res => c.toBlob(res, 'image/jpeg', .85));
+}
+const thumbURLs = [];
+async function listDrafts(){
+  let all = []; try { all = (await dbAll()).filter(r => r.id !== '__auto').sort((a, b) => b.t - a.t); } catch (e) { $('dlist').innerHTML = '<p class="note">這個瀏覽器不能存暫存檔（可能是無痕模式）。</p>'; return []; }
+  thumbURLs.splice(0).forEach(u => URL.revokeObjectURL(u));
+  $('dcount').textContent = all.length ? `（${all.length}/${MAXD}）` : '';
+  $('dlist').innerHTML = all.length ? all.map(r => { const u = r.thumb ? URL.createObjectURL(r.thumb) : ''; if (u) thumbURLs.push(u);
+    return `<div class="ditem" data-id="${r.id}"><img src="${u}" alt="暫存檔縮圖"><span class="dtime">${fmtTime(r.t)}</span><button class="btn sm main" data-open>開啟</button><button class="btn sm" data-del>刪除</button></div>`; }).join('')
+    : '<p class="note">還沒有暫存檔。</p>';
+  return all;
+}
+async function saveDraft(){
+  const msgs = [$('dmsg')]; const say = t => msgs.forEach(m => m.textContent = t);
+  try {
+    const all = (await dbAll()).filter(r => r.id !== '__auto');
+    if (all.length >= MAXD){ say(`暫存檔已經有 ${MAXD} 張，請先刪掉幾張再存。`); openTab('done'); return; }
+    const id = 'd' + Date.now();
+    await dbPut({id, t:Date.now(), st:JSON.stringify(st), photo:photoBlob, thumb:await thumbBlob()});
+    await listDrafts(); say('已存成暫存檔（' + fmtTime(Date.now()) + '）');
+    $('hint').textContent = '已存成暫存檔，到「完成」可以重新開啟。';
+  } catch (e) { say('存不起來：這個瀏覽器可能不允許存檔（例如無痕模式）。'); }
+}
+$('saveDraft').onclick = saveDraft; $('saveDraft2').onclick = saveDraft;
+let delArm = null;
+$('dlist').onclick = async e => {
+  const row = e.target.closest('.ditem'); if (!row) return; const id = row.dataset.id;
+  if (e.target.closest('[data-open]')){ const rec = await dbGet(id).catch(() => null); if (!rec) return; snap(); await applySaved(rec); $('dmsg').textContent = '已開啟 ' + fmtTime(rec.t) + ' 的暫存檔。'; $('resbox').hidden = true; }
+  if (e.target.closest('[data-del]')){ const b = e.target.closest('[data-del]');
+    if (delArm !== b){ if (delArm) delArm.textContent = '刪除'; delArm = b; b.textContent = '再按一次刪除'; setTimeout(() => { if (delArm === b){ b.textContent = '刪除'; delArm = null; } }, 3000); return; }
+    delArm = null; await dbDel(id).catch(() => {}); await listDrafts(); $('dmsg').textContent = '已刪除。'; }
+};
+/* 開啟網頁時還原上次的編輯 */
+(async () => {
+  try { const rec = await dbGet('__auto'); if (rec && rec.st){ await applySaved(rec); autoJ = rec.st; autoPid = photoId; $('hint').textContent = '已還原上次沒做完的拍立得。要重新開始請按「換下一張」。'; } } catch (e) {}
+  autoReady = true; listDrafts();
+})();
 }
 </script>
 </body></html>
