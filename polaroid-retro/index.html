@@ -194,6 +194,12 @@ ol.steps b{color:var(--red);font-weight:400;font-family:var(--rd)}
 .wrap{height:min(calc(100svh - 250px),740px)}
 @media(max-width:860px){.stage{padding:10px}.wrap{height:min(56svh,540px)}.top{margin-bottom:40px}}
 @media(max-width:520px){.selbar{grid-template-columns:minmax(0,1fr)}.out::after{display:none}.pane h2{font-size:23px}}
+.dlist{display:grid;gap:10px;margin-top:8px}
+.ditem{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#FFFDF6;border:2px solid var(--ink);border-radius:6px;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
+.ditem img{width:56px;height:auto;max-height:72px;object-fit:contain;border:1px solid var(--ink);background:#fff;transform:rotate(-2deg)}
+.dtime{font:22px/1 var(--px);color:var(--red);letter-spacing:.05em}
+#dmsg{color:var(--pine);min-height:1.2em}
+@media(max-width:380px){.ditem{grid-template-columns:48px minmax(0,1fr) auto}.ditem img{width:48px}.ditem [data-del]{grid-column:2/-1;justify-self:end}}
 </style>
 
 
@@ -226,6 +232,7 @@ ol.steps b{color:var(--red);font-weight:400;font-family:var(--rd)}
     <div class="bar">
       <button class="btn sm" id="undo" disabled>復原</button>
       <button class="btn sm" id="next">換下一張</button>
+      <button class="btn sm gold" id="saveDraft2">存暫存檔</button>
       <span class="hint" id="hint">拖曳照片移動位置・點插圖可移動、拉右下角縮放旋轉</span>
     </div>
   </section>
@@ -294,6 +301,11 @@ ol.steps b{color:var(--red);font-weight:400;font-family:var(--rd)}
       <div class="out"><b>instax Link 相印機</b><p class="note">只輸出相片區（底片本身有白框），用 instax mini／SQUARE／WIDE Link App 列印。</p><button class="btn main" data-ex="instax">下載</button></div>
       <p id="msg" role="status"></p>
       <div class="resbox" id="resbox" hidden><img id="result" alt="剛剛輸出的圖片"><p class="note" style="margin-top:8px">下載沒反應時：手機長按這張圖、電腦按右鍵，選「儲存圖片」。</p></div>
+      <div class="drafts"><h3>暫存檔<span id="dcount"></span></h3>
+        <p class="note">做到一半會自動暫存，關掉網頁再打開會接著編輯。想留好幾張慢慢做，可以按「存暫存檔」。暫存檔只存在這台裝置的瀏覽器裡，不會上傳；清除瀏覽資料會一起刪掉。</p>
+        <div class="row" style="margin:10px 0"><button class="btn gold" id="saveDraft">存暫存檔</button></div>
+        <p class="note" id="dmsg" role="status"></p>
+        <div class="dlist" id="dlist"></div></div>
       <div><h3>怎麼印出來</h3>
       <ol class="steps">
         <li><b>相片印表機</b>（SELPHY、Sprocket 等）：下載「4×6 相片紙」，用印表機的 App 開啟並列印。</li>
@@ -690,7 +702,7 @@ tabs.forEach(b => b.onclick = () => openTab(b.dataset.t));
 function usePhoto(file){
   if (!file) return;
   const url = URL.createObjectURL(file), im = new Image();
-  im.onload = () => { snap(); photo = im; isSample = false; photoId++; st.zoom = 1; st.px = 0; st.py = 0; st.rot = 0; syncZoom(); draw(); thumbsDirty = true; };
+  im.onload = () => { snap(); photo = im; photoBlob = file; isSample = false; photoId++; st.zoom = 1; st.px = 0; st.py = 0; st.rot = 0; syncZoom(); draw(); thumbsDirty = true; };
   im.onerror = () => { $('hint').textContent = '這個檔案打不開，請換一張 JPG 或 PNG 照片。'; };
   im.src = url;
 }
@@ -766,7 +778,7 @@ let nextArm = 0;
 $('next').onclick = () => {
   if (!nextArm){ nextArm = setTimeout(() => { nextArm = 0; $('next').textContent = '換下一張'; }, 3000); $('next').textContent = '再按一次：清掉照片和插圖'; return; }
   clearTimeout(nextArm); nextArm = 0; $('next').textContent = '換下一張';
-  snap(); photo = makeSample(); isSample = true; photoId++; st.items = []; st.zoom = 1; st.px = st.py = 0; st.rot = 0; sel = -1; thumbsDirty = true;
+  snap(); photo = makeSample(); photoBlob = null; isSample = true; photoId++; st.items = []; st.zoom = 1; st.px = st.py = 0; st.rot = 0; sel = -1; thumbsDirty = true;
   $('resbox').hidden = true; $('msg').textContent = ''; syncUI(); openTab('photo'); draw();
 };
 
@@ -828,6 +840,74 @@ function syncUI(){
 }
 syncUI(); layout(); draw();
 loadFonts().then(() => { draw(); });
+/* ---------- 暫存檔：自動暫存 + 手動暫存檔（只存在這台裝置的瀏覽器） ---------- */
+let photoBlob = null;
+const DB = (() => { let p = null; return () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('laliba-polaroid', 1); r.onupgradeneeded = () => r.result.createObjectStore('drafts', {keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); })();
+async function dbDo(mode, fn){ const db = await DB(); return new Promise((res, rej) => { const tx = db.transaction('drafts', mode), s = tx.objectStore('drafts'); let out; const q = fn(s); if (q) q.onsuccess = () => { out = q.result; }; tx.oncomplete = () => res(out); tx.onerror = tx.onabort = () => rej(tx.error); }); }
+const dbPut = rec => dbDo('readwrite', s => s.put(rec));
+const dbGet = id => dbDo('readonly', s => s.get(id));
+const dbDel = id => dbDo('readwrite', s => s.delete(id));
+const dbAll = () => dbDo('readonly', s => s.getAll());
+function blobImage(b){ return new Promise((res, rej) => { const u = URL.createObjectURL(b), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; }); }
+async function applySaved(rec){
+  let im = null; if (rec.photo){ try { im = await blobImage(rec.photo); } catch (e) { im = null; } }
+  st = Object.assign(DEF(), JSON.parse(rec.st)); sel = -1;
+  if (im){ photo = im; isSample = false; photoBlob = rec.photo; } else { photo = makeSample(); isSample = true; photoBlob = null; }
+  photoId++; thumbsDirty = true; layerCache.key = '';
+  syncUI(); layout(); loadFonts(st.cap + st.items.map(i => i.text || '').join('')).then(draw); draw();
+}
+/* 自動暫存：每次畫面更新後 0.8 秒存一次 */
+let autoT = 0, autoReady = false, autoPid = -1, autoJ = '';
+function autoSave(){ if (!autoReady) return; clearTimeout(autoT); autoT = setTimeout(async () => {
+  const j = JSON.stringify(st); if (j === autoJ && autoPid === photoId) return;
+  try { await dbPut({id:'__auto', st:j, photo:photoBlob, t:Date.now()}); autoJ = j; autoPid = photoId; } catch (e) {}
+}, 800); }
+const drawNow = draw; draw = function(){ drawNow(); autoSave(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden){ clearTimeout(autoT); autoT = 0; if (autoReady) dbPut({id:'__auto', st:JSON.stringify(st), photo:photoBlob, t:Date.now()}).catch(() => {}); } });
+/* 手動暫存檔 */
+const MAXD = 20;
+function fmtTime(t){ const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+async function thumbBlob(){
+  await loadFonts(st.cap + st.items.map(i => i.text || '').join(''));
+  const F = FMT[st.fmt], keep = sel; sel = -1; const c = document.createElement('canvas'); c.width = 240; c.height = Math.round(240*F.ch/F.cw);
+  paintCard(c.getContext('2d'), c.width, false, false); sel = keep; layerCache.key = ''; draw();
+  return new Promise(res => c.toBlob(res, 'image/jpeg', .85));
+}
+const thumbURLs = [];
+async function listDrafts(){
+  let all = []; try { all = (await dbAll()).filter(r => r.id !== '__auto').sort((a, b) => b.t - a.t); } catch (e) { $('dlist').innerHTML = '<p class="note">這個瀏覽器不能存暫存檔（可能是無痕模式）。</p>'; return []; }
+  thumbURLs.splice(0).forEach(u => URL.revokeObjectURL(u));
+  $('dcount').textContent = all.length ? `（${all.length}/${MAXD}）` : '';
+  $('dlist').innerHTML = all.length ? all.map(r => { const u = r.thumb ? URL.createObjectURL(r.thumb) : ''; if (u) thumbURLs.push(u);
+    return `<div class="ditem" data-id="${r.id}"><img src="${u}" alt="暫存檔縮圖"><span class="dtime">${fmtTime(r.t)}</span><button class="btn sm main" data-open>開啟</button><button class="btn sm" data-del>刪除</button></div>`; }).join('')
+    : '<p class="note">還沒有暫存檔。</p>';
+  return all;
+}
+async function saveDraft(){
+  const msgs = [$('dmsg')]; const say = t => msgs.forEach(m => m.textContent = t);
+  try {
+    const all = (await dbAll()).filter(r => r.id !== '__auto');
+    if (all.length >= MAXD){ say(`暫存檔已經有 ${MAXD} 張，請先刪掉幾張再存。`); openTab('done'); return; }
+    const id = 'd' + Date.now();
+    await dbPut({id, t:Date.now(), st:JSON.stringify(st), photo:photoBlob, thumb:await thumbBlob()});
+    await listDrafts(); say('已存成暫存檔（' + fmtTime(Date.now()) + '）');
+    $('hint').textContent = '已存成暫存檔，到「完成」可以重新開啟。';
+  } catch (e) { say('存不起來：這個瀏覽器可能不允許存檔（例如無痕模式）。'); }
+}
+$('saveDraft').onclick = saveDraft; $('saveDraft2').onclick = saveDraft;
+let delArm = null;
+$('dlist').onclick = async e => {
+  const row = e.target.closest('.ditem'); if (!row) return; const id = row.dataset.id;
+  if (e.target.closest('[data-open]')){ const rec = await dbGet(id).catch(() => null); if (!rec) return; snap(); await applySaved(rec); $('dmsg').textContent = '已開啟 ' + fmtTime(rec.t) + ' 的暫存檔。'; $('resbox').hidden = true; }
+  if (e.target.closest('[data-del]')){ const b = e.target.closest('[data-del]');
+    if (delArm !== b){ if (delArm) delArm.textContent = '刪除'; delArm = b; b.textContent = '再按一次刪除'; setTimeout(() => { if (delArm === b){ b.textContent = '刪除'; delArm = null; } }, 3000); return; }
+    delArm = null; await dbDel(id).catch(() => {}); await listDrafts(); $('dmsg').textContent = '已刪除。'; }
+};
+/* 開啟網頁時還原上次的編輯 */
+(async () => {
+  try { const rec = await dbGet('__auto'); if (rec && rec.st){ await applySaved(rec); autoJ = rec.st; autoPid = photoId; $('hint').textContent = '已還原上次沒做完的拍立得。要重新開始請按「換下一張」。'; } } catch (e) {}
+  autoReady = true; listDrafts();
+})();
 }
 </script>
 </body></html>
