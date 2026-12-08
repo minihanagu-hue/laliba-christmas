@@ -1,0 +1,30 @@
+rules_version = '2';
+// 啦里吧聖誕公布欄的 Firestore 規則
+// 使用前：把 你的Gmail@gmail.com 換成負責審核的 Google 帳號（可放好幾個，用逗號隔開）
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['你的Gmail@gmail.com'];
+    }
+
+    // 族人送來、等待審核的拍立得：誰都可以送，只有管理員看得到
+    match /inbox/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['img', 'w', 'h', 'name', 'msg', 'createdAt'])
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 900000
+        && request.resource.data.w is int && request.resource.data.h is int
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.msg is string && request.resource.data.msg.size() <= 40
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
+    // 審核通過、貼在公布欄上的：大家都看得到，只有管理員能貼或撤下
+    match /board/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

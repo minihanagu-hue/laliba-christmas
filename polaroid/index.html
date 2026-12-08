@@ -199,6 +199,14 @@ ol.steps b{color:var(--red);font-weight:400;font-family:var(--rd)}
 .dtime{font:22px/1 var(--px);color:var(--red);letter-spacing:.05em}
 #dmsg{color:var(--pine);min-height:1.2em}
 @media(max-width:380px){.ditem{grid-template-columns:48px minmax(0,1fr) auto}.ditem img{width:48px}.ditem [data-del]{grid-column:2/-1;justify-self:end}}
+.share{display:grid;gap:6px;background:#FFFDF6;border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px 14px 20px;border-left:12px solid #6E4426;background-image:radial-gradient(rgba(192,138,85,.18) 1px,transparent 1.6px);background-size:7px 7px}
+.share b{font-family:var(--hd);font-weight:900;font-size:18px}
+.share a{color:var(--red)}
+.share label.note{margin-top:4px}
+.shok{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:6px 0 4px;line-height:1.5}
+.shok input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--red)}
+.share .btn{justify-self:start}
+#shMsg:empty{display:none}
 </style>
 
 
@@ -298,6 +306,15 @@ ol.steps b{color:var(--red);font-weight:400;font-family:var(--rd)}
       <div class="out"><b>拍立得卡片</b><p class="note">整張卡片含白框，高解析，適合傳給朋友或貼到社群。</p><button class="btn main" data-ex="card">下載</button></div>
       <div class="out"><b>4×6 相片紙</b><p class="note">實際拍立得尺寸排在 4×6 吋相片紙上，附裁切線，印好剪下就是一張拍立得。</p><button class="btn main" data-ex="sheet">下載</button></div>
       <div class="out"><b>instax Link 相印機</b><p class="note">只輸出相片區（底片本身有白框），用 instax mini／SQUARE／WIDE Link App 列印。</p><button class="btn main" data-ex="instax">下載</button></div>
+      <section class="share" aria-labelledby="shTitle">
+        <b id="shTitle">分享到教會公布欄</b>
+        <p class="note">把這張拍立得貼到大家都看得到的<a href="../board/" target="_blank" rel="noopener">啦里吧聖誕公布欄</a>。送出後小編會先看過，再釘上公布欄。</p>
+        <label class="note" for="shName">名字或暱稱（可不填）</label><input type="text" id="shName" maxlength="20" autocomplete="nickname">
+        <label class="note" for="shText">想說的話（可不填）</label><input type="text" id="shText" maxlength="40" placeholder="例：聖誕快樂！">
+        <label class="shok"><input type="checkbox" id="shOk"> 照片裡的人都同意放到網路上公開</label>
+        <button class="btn main" id="shBtn">分享到公布欄</button>
+        <p class="note" id="shMsg" role="status"></p>
+      </section>
       <p id="msg" role="status"></p>
       <div class="resbox" id="resbox" hidden><img id="result" alt="剛剛輸出的圖片"><p class="note" style="margin-top:8px">下載沒反應時：手機長按這張圖、電腦按右鍵，選「儲存圖片」。</p></div>
       <div class="drafts"><h3>暫存檔<span id="dcount"></span></h3>
@@ -906,6 +923,31 @@ $('dlist').onclick = async e => {
 (async () => {
   try { const rec = await dbGet('__auto'); if (rec && rec.st){ await applySaved(rec); autoJ = rec.st; autoPid = photoId; $('hint').textContent = '已還原上次沒做完的拍立得。要重新開始請按「換下一張」。'; } } catch (e) {}
   autoReady = true; listDrafts();
+})();
+/* 分享到教會公布欄：輸出一張較小的卡片 JPEG，送到 Firebase 等審核 */
+(() => {
+  const b = $('shBtn'), m = $('shMsg');
+  b.onclick = async () => {
+    if (isSample){ m.textContent = '先放一張自己的照片再分享喔（在「照片」那一頁）。'; return; }
+    if (!$('shOk').checked){ m.textContent = '請先勾選「照片裡的人都同意放到網路上公開」。'; $('shOk').focus(); return; }
+    b.disabled = true; m.textContent = '準備照片中…';
+    try {
+      const B = await import('../shared/board-db.js');
+      if (!B.ready){ m.textContent = '公布欄還在準備中，過幾天再來分享喔！'; return; }
+      const big = await exportCanvas('card');
+      let img = '', w = 0, h = 0;
+      for (const [side, q] of [[900, .82], [760, .75], [620, .7]]){
+        const k = Math.min(1, side / Math.max(big.width, big.height)); w = Math.round(big.width * k); h = Math.round(big.height * k);
+        const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(big, 0, 0, w, h);
+        img = c.toDataURL('image/jpeg', q); if (img.length < 850000) break;
+      }
+      m.textContent = '上傳中…';
+      await B.submitPost({ img, w, h, name: $('shName').value.trim(), msg: $('shText').value.trim() });
+      m.innerHTML = '送出了！小編看過後就會貼上<a href="../board/" target="_blank" rel="noopener">公布欄</a>，謝謝你的分享 🎄';
+    } catch (e) { m.textContent = '沒有送出成功，請確認網路後再試一次。'; }
+    finally { b.disabled = false; }
+  };
 })();
 }
 </script>

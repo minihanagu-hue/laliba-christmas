@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>公布欄審核</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&family=Huninn&display=swap">
+<style>
+:root{color-scheme:light;--hd:'Noto Serif TC',serif;--rd:'Huninn','Noto Sans TC',sans-serif;--bg:#F3E4C4;--card:#FFF7E4;--ink:#3A2216;--mute:#6E5644;--red:#C7302A;--grn:#2E6B48;--gold:#E8A93A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(4vw,14px) 60px}
+h1{font:900 32px/1.2 var(--hd);color:var(--red);text-shadow:2px 2px 0 var(--gold);margin:0 0 8px}
+h2{font:22px var(--rd);margin:30px 0 12px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.note{color:var(--mute);font-size:14px;margin:0}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:3px 3px 0 var(--ink);font:16px var(--rd);color:var(--ink);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ok{background:var(--grn);color:#FFF3D6}
+.btn.no{background:var(--red);color:#FFF3D6}
+.btn:disabled{opacity:.5;cursor:wait}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.item{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.item img{width:100%;height:260px;object-fit:contain;background:#E9DCC0;border-radius:4px}
+.item .who{font-family:var(--rd)}
+.item .row{display:flex;gap:8px;flex-wrap:wrap}
+.item .row .btn{flex:1}
+.empty{color:var(--mute)}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:0 8px;font-size:14px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>公布欄審核</h1>
+  <p class="note">族人按「分享到公布欄」送來的拍立得會先在這裡等你看過。按「貼上公布欄」才會公開；按「不要」就刪掉。只有在 Firestore 規則裡列出的 Google 帳號能用這一頁。</p>
+  <div class="bar" id="bar"><span id="who" class="note">檢查登入狀態中…</span></div>
+  <section id="main" hidden>
+    <h2>等待審核<span class="badge" id="cnt">0</span></h2>
+    <div class="grid" id="inbox"></div>
+    <h2>已貼在公布欄</h2>
+    <p class="note" style="margin-bottom:12px">按「撤下」會從公布欄拿掉並刪除。<a href="../board/" target="_blank" rel="noopener">開啟公布欄 ↗</a></p>
+    <div class="grid" id="board"></div>
+  </section>
+</div>
+<script type="module">
+import * as B from '../shared/board-db.js';
+const $ = id => document.getElementById(id);
+const when = t => t && t.toDate ? t.toDate().toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+function item(p, btns){
+  const d = document.createElement('div'); d.className = 'item';
+  const im = document.createElement('img'); im.src = B.safeImg(p.img); im.alt = '送來的拍立得'; im.loading = 'lazy';
+  const w = document.createElement('div'); w.className = 'who';
+  w.textContent = (p.name || '（沒留名字）') + (p.msg ? '：' + p.msg : '');
+  const t = document.createElement('p'); t.className = 'note'; t.textContent = when(p.approvedAt || p.createdAt);
+  const r = document.createElement('div'); r.className = 'row';
+  btns.forEach(([label, cls, fn, ask]) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = label;
+    b.onclick = async () => { if (ask && !confirm(ask)) return; r.querySelectorAll('button').forEach(x => x.disabled = true);
+      try { await fn(p); } catch (e) { alert('沒有成功：' + (e.code || e.message)); r.querySelectorAll('button').forEach(x => x.disabled = false); } };
+    r.append(b); });
+  d.append(im, w, t, r); return d;
+}
+function fill(el, list, btns, empty){ el.replaceChildren(...(list.length ? list.map(p => item(p, btns)) : [Object.assign(document.createElement('p'), { className: 'empty', textContent: empty })])); }
+const bar = $('bar'), who = $('who');
+function button(label, fn){ const b = document.createElement('button'); b.className = 'btn'; b.textContent = label; b.onclick = fn; return b; }
+let unsubs = [];
+if (!B.ready) { who.textContent = 'Firebase 還沒設定：請先把設定貼進 shared/firebase-config.js。'; }
+else B.onUser(u => {
+  unsubs.forEach(f => f && f()); unsubs = []; bar.replaceChildren(who);
+  if (!u) { who.textContent = '請用負責審核的 Google 帳號登入。'; $('main').hidden = true;
+    bar.append(button('用 Google 登入', () => B.signIn().catch(e => alert('登入沒有成功：' + (e.code || e.message))))); return; }
+  who.textContent = '已登入：' + u.email; bar.append(button('登出', () => B.signOut()));
+  $('main').hidden = false;
+  const denied = e => { who.textContent = '這個帳號沒有審核權限（' + u.email + '）。請確認 Firestore 規則裡的 Gmail 寫對。'; $('main').hidden = true; };
+  B.watchInbox(list => { $('cnt').textContent = list.length;
+    fill($('inbox'), list, [['貼上公布欄', 'ok', B.approve], ['不要', 'no', p => B.reject(p.id), '確定不要這張？會直接刪掉。']], '目前沒有要審核的照片。'); }, denied).then(f => unsubs.push(f));
+  B.watchBoard(list => fill($('board'), list, [['撤下', '', p => B.unpost(p.id), '確定從公布欄撤下並刪除這張？']], '公布欄上還沒有照片。'), denied).then(f => unsubs.push(f));
+});
+</script>
+</body>
+</html>
