@@ -320,8 +320,8 @@ html{scroll-padding-top:150px}
 .bars::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
 .bars span{position:relative;z-index:1;background:#141414;color:#F4F1E4;font:900 clamp(18px,2vw,24px)/1 var(--hd);letter-spacing:.2em;padding:10px 14px 10px 18px;border:2px solid #F4F1E4}
 @media(prefers-reduced-motion:no-preference){.bars span{animation:osdb 1.6s steps(1) infinite}}
-.tvitem figcaption{margin-top:14px;font-family:var(--rd);font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.tvitem figcaption b{font:22px/1 var(--px);letter-spacing:.08em;background:var(--ink);color:#FFF3D6;padding:3px 8px 1px;border-radius:3px;font-weight:400}
+.tvitem figcaption{margin-top:14px;font-family:var(--rd);font-size:16px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px 10px;line-height:1.4}
+.tvitem figcaption b{font:22px/1 var(--px);letter-spacing:.08em;background:var(--ink);color:#FFF3D6;padding:3px 8px 1px;border-radius:3px;font-weight:400;flex:none;white-space:nowrap}
 @media(max-width:760px){
 .tvrow{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(-1*max(5vw,16px));padding:16px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);overscroll-behavior-x:contain}
 .tvitem{flex:0 0 min(74vw,300px);scroll-snap-align:start}
