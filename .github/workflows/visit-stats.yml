@@ -1,0 +1,35 @@
+# 每小時記錄一次活動網頁的瀏覽人次（Abacus 計數器），寫到 stats 分支的 visits.csv。
+# 只讀不加（用 /get），不會讓計數變多；也不動 main，所以不會重建網頁。
+name: 記錄網頁瀏覽人次
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: visit-stats
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 讀計數並寫入 stats 分支
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          v=$(curl -fsS -m 20 https://abacus.jasoncameron.dev/get/laliba-christmas/web | python3 -c 'import sys,json;print(int(json.load(sys.stdin)["value"]))') || v=""
+          [ -n "$v" ] || { echo "讀不到計數"; exit 1; }
+          now=$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')
+          git config --global user.name "visit-stats-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" stats >/dev/null; then
+            git clone -q --depth 1 -b stats "$url" s
+          else
+            git init -q -b stats s && git -C s remote add origin "$url"
+            printf '# 啦里吧聖誕活動網頁瀏覽紀錄\n\n每小時由 GitHub Actions 讀一次 Abacus 計數器（台灣時間），寫進 visits.csv。\n' > s/README.md
+            echo 'time_taipei,total' > s/visits.csv
+          fi
+          echo "$now,$v" >> s/visits.csv
+          cd s && git add -A && git commit -qm "瀏覽人次 $now：$v" && git push -q origin stats
+          echo "$now 累計 $v 人次"
