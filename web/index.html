@@ -178,6 +178,18 @@ h2.arrive{animation:h2glow 1.6s ease-out}
 .route p{font-size:15px;color:var(--soft)}
 .route li.main{border-color:var(--acc)}
 .routenote{margin-top:12px;font-size:14px;color:var(--mute)}
+.gmap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.gmap-frame{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:var(--bw,1px) solid var(--line);background:var(--card);box-shadow:var(--sh)}
+.gmap-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gplaces{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.gplace{background:var(--card);border:var(--bw,1px) solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.gplace.on{outline:3px solid var(--acc);outline-offset:2px}
+.gplace h4{margin:0 0 4px;font-size:18px}
+.gplace p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.gplace .gbtns{display:flex;flex-wrap:wrap;gap:8px}
+.gplace .gbtns a{min-height:44px;text-decoration:none;color:var(--ink)}
+.gnav{display:inline-flex;align-items:center;font-size:15px}
+@media(max-width:860px){.gmap{grid-template-columns:minmax(0,1fr)}}
 .joins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
 .join{padding:20px 22px}
 .join h3{margin-bottom:6px}
@@ -465,6 +477,12 @@ h2{font-size:30px}
 <li class="main"><b>到 D 區同樂</b><p>小舞台、許願樹，19:30 開票頒獎</p></li>
 </ol>
 <p class="routenote">沒有規定的路線和方向，各區可以自由走逛。需要幫忙請到 F 區服務台。活動當日車輛通行中央道路單向通行，下行往部落請改往後路。</p>
+<h3 id="gmap" style="margin-top:44px;font-size:24px;scroll-margin-top:120px">Google 地圖定位：開車、走路都能直接導航</h3>
+<p class="lead">按「看位置」在下方地圖看到該點，按「導航」會開啟手機上的 Google 地圖幫你帶路。</p>
+<div class="gmap">
+<div class="gmap-frame"><iframe id="gframe" title="Google 地圖：啦里吧活動中心（A 區）" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://maps.google.com/maps?q=22.4815235,120.9134602&amp;z=17&amp;hl=zh-TW&amp;output=embed"></iframe></div>
+<ul class="gplaces" id="gplaces"></ul>
+</div>
 </div>
 </section>
 
@@ -664,8 +682,19 @@ document.querySelectorAll('.pin,.chip[data-z]').forEach(b=>{const on=b.dataset.z
 const t=sched.filter(s=>s.z.includes(id));
 zone.innerHTML=`<p class="where">${z.where}${z.temp?' '+TEMP:''}</p><h3>${z.name}</h3><p>${z.desc}</p><ul>${z.items.map(i=>`<li>${i}</li>`).join('')}</ul>`+
 (z.note?`<p style="margin-top:12px;font-size:15px">${TBD} ${z.note}</p>`:'')+
-(t.length?`<div class="times">${t.map(s=>`<p><b>${s.t}</b><span>${s.n}</span></p>`).join('')}</div>`:'');
+(t.length?`<div class="times">${t.map(s=>`<p><b>${s.t}</b><span>${s.n}</span></p>`).join('')}</div>`:'');+
+(gplaces.some(g=>g.id===id)?`<p style="margin-top:14px"><a class="chip gnav" href="${gnav(gplaces.find(g=>g.id===id))}" target="_blank" rel="noopener">用 Google 地圖導航到這裡 ↗</a></p>`:'');
 }
+const gplaces=[
+{id:'A',name:'A 區・啦里吧活動中心（文健站）',d:'15:00 成果展與新書發表，16:00 聖誕活動開幕',lat:22.4815235,lng:120.9134602},
+{id:'D',name:'D 區・協會辦公室對面空地',d:'小舞台、許願樹，19:30 開票頒獎（定位點為協會辦公室，空地在它對面）',lat:22.4795126,lng:120.9130874},
+{id:'P',name:'啦里吧集會所・訪客停車',d:'一般訪客請停在集會所（水泥路面）及其馬路周邊',lat:22.4798635,lng:120.9124166}];
+const gurl=g=>`https://maps.google.com/maps?q=${g.lat},${g.lng}&z=17&hl=zh-TW&output=embed`;
+const gnav=g=>`https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}`;
+$('#gplaces').innerHTML=gplaces.map((g,i)=>`<li class="gplace${i?'':' on'}" data-g="${g.id}"><h4>${g.name}</h4><p>${g.d}</p><div class="gbtns"><button class="chip" data-gshow="${g.id}" aria-pressed="${!i}">看位置</button><a class="chip gnav" href="${gnav(g)}" target="_blank" rel="noopener">導航 ↗</a></div></li>`).join('');
+$('#gplaces').addEventListener('click',e=>{const b=e.target.closest('[data-gshow]');if(!b)return;const g=gplaces.find(v=>v.id===b.dataset.gshow);
+$('#gframe').src=gurl(g);$('#gframe').title='Google 地圖：'+g.name;
+$('#gplaces').querySelectorAll('.gplace').forEach(li=>{const on=li.dataset.g===g.id;li.classList.toggle('on',on);li.querySelector('[data-gshow]').setAttribute('aria-pressed',on)})});
 document.addEventListener('click',e=>{const b=e.target.closest('.pin,.chip[data-z],.z');if(!b)return;show(b.dataset.z);if(b.classList.contains('z'))$('#map').scrollIntoView()});
 const fl=[['all','全部'],['A','A 區'],['B','B、C 區'],['D','D 區']];
 $('#filter').innerHTML=fl.map(([k,l],i)=>`<button class="chip${i?'':' on'}" data-f="${k}" aria-pressed="${!i}">${l}</button>`).join('');
